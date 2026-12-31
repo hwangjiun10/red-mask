@@ -162,7 +162,7 @@ function peerAvailable(){return typeof Peer!=='undefined';}
 // Password maps to a short, stable PeerJS room address. The host still checks the password.
 async function roomIdFromPassword(password){
  if(!window.crypto?.subtle)throw Error('HTTPS 연결이 필요합니다.');
- const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('redmask-room-v6:'+password));
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('redmask-room-v6:'+password.trim().normalize('NFC')));
  const n=new DataView(hash).getUint32(0)%1000000;
  return 'rm'+String(n).padStart(6,'0');
 }
@@ -178,7 +178,7 @@ function makeRoomPeer(id){return new Promise((resolve,reject)=>{
 function setCreateStatus(t){$('createStatus').textContent=t;}function setJoinStatus(t){$('joinStatus').textContent=t;}
 $('soloPlay').onclick=()=>{resetNetwork();state.solo=true;state.host=true;state.myId='host';state.roomId='SOLO';state.roomName='혼자 플레이 · 마지막 녹음';state.players=[{id:'host',name:state.name,avatar:structuredClone(state.avatar),host:true,ready:true,lives:3}];updateLobby();show('lobbyScreen');};
 $('createRoom').onclick=async()=>{
- state.solo=false;const name=$('roomName').value.trim()||'마지막 녹음',pass=$('roomPassword').value;
+ state.solo=false;const name=$('roomName').value.trim()||'마지막 녹음',pass=$('roomPassword').value.trim().normalize('NFC');
  if(!pass){setCreateStatus('방 비밀번호를 설정해주세요.');return;}
  $('createRoom').disabled=true;setCreateStatus('방 서버에 연결하는 중…');
  try{
@@ -186,7 +186,7 @@ $('createRoom').onclick=async()=>{
  state.peer=peer;state.host=true;state.roomId=code;state.roomName=name;state.password=pass;state.myId='host';state.isReady=false;state.connections.clear();
  state.players=[{id:'host',name:state.name,avatar:structuredClone(state.avatar),host:true,ready:true,lives:3}];
  peer.on('connection',conn=>{conn.on('data',data=>{if(data.type==='join'){if(data.password!==state.password){conn.send({type:'reject',reason:'비밀번호가 일치하지 않습니다.'});conn.close();return;}if(state.players.length>=4){conn.send({type:'reject',reason:'방 인원이 가득 찼습니다.'});conn.close();return;}const id=conn.peer;state.connections.set(id,conn);state.players.push({id,name:data.name||'플레이어',avatar:data.avatar||{},host:false,ready:false,lives:3});conn.send({type:'welcome',roomName:state.roomName,roomId:state.roomId,players:state.players,hostId:peer.id});updateLobby();broadcastLobby();}else if(data.type==='ready'){const p=state.players.find(p=>p.id===conn.peer);if(p)p.ready=!!data.ready;updateLobby();broadcastLobby();}else if(data.type==='input'&&state.game){state.game.inputs[conn.peer]=data.keys||{};}else if(data.type==='interact'&&state.game){handleInteract(conn.peer);}else if(data.type==='hide'&&state.game){const p=state.game.players.find(p=>p.id===conn.peer);if(p&&toggleLocker(p)){broadcastSnapshot();}}else if(data.type==='leave'){removePlayer(conn.peer);}});conn.on('close',()=>removePlayer(conn.peer));conn.on('error',()=>removePlayer(conn.peer));});
- peer.on('disconnected',()=>{if(state.peer===peer&&!peer.destroyed){$('lobbyMessage').textContent='서버 재연결 중…';try{peer.reconnect();}catch{}}});
+ peer.on('disconnected',()=>{if(state.peer===peer&&!peer.destroyed){$('lobbyMessage').textContent='신호 서버 연결 끊김 · 재연결 중…';try{peer.reconnect();}catch{$('lobbyMessage').textContent='신호 서버 재연결 실패. 방을 나갔다가 다시 생성하세요.';}}});
  peer.on('error',err=>{if(state.peer===peer)$('lobbyMessage').textContent='연결 오류: '+(err.type||err.message);});
  updateLobby();show('lobbyScreen');setCreateStatus('');
  }catch(e){setCreateStatus(e.type==='unavailable-id'?'같은 비밀번호의 방이 이미 있습니다.':('방 생성 실패: '+(e.type||e.message)));}finally{$('createRoom').disabled=false;}
@@ -199,7 +199,7 @@ $('hostStart').classList.toggle('hidden',!state.host);$('readyBtn').classList.to
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 $('copyCode').onclick=()=>{navigator.clipboard?.writeText(state.password||'');$('lobbyMessage').textContent='방 비밀번호가 복사되었습니다.';};$('readyBtn').onclick=()=>{state.isReady=!state.isReady;$('readyBtn').textContent=state.isReady?'준비 취소':'준비하기';const mine=state.players.find(p=>p.id===state.myId);if(mine)mine.ready=state.isReady;send(state.hostConn,{type:'ready',ready:state.isReady});updateLobby();};
 $('joinRoom').onclick=async()=>{
- const pass=$('joinPassword').value;if(!pass){setJoinStatus('방 비밀번호를 입력해주세요.');return;}
+ const pass=$('joinPassword').value.trim().normalize('NFC');if(!pass){setJoinStatus('방 비밀번호를 입력해주세요.');return;}
  $('joinRoom').disabled=true;setJoinStatus('방 서버에 연결하는 중…');let peer=null,conn=null,joined=false,finished=false,timer;
  const fail=msg=>{if(finished||joined)return;finished=true;clearTimeout(timer);if(state.peer===peer){state.peer=null;state.hostConn=null;}try{peer?.destroy();}catch{}setJoinStatus(msg);$('joinRoom').disabled=false;};
  try{
@@ -225,7 +225,7 @@ $('joinRoom').onclick=async()=>{
  });
  conn.on('close',()=>{if(!joined){fail('방장 연결 실패. 비밀번호와 방 상태를 확인하세요.');return;}if(state.hostConn===conn){state.hostConn=null;setJoinStatus('방장과 연결이 끊겼습니다.');show('stageScreen');}});
  conn.on('error',()=>fail('방장과 연결하지 못했습니다. 다시 시도하세요.'));
- peer.on('error',e=>{if(!joined)fail('연결 실패: '+(e.type||e.message));});
+ peer.on('error',e=>{if(!joined)fail(e.type==='peer-unavailable'?'해당 비밀번호의 활성 방을 찾지 못했습니다. 방장이 대기실에 있는지, 양쪽 비밀번호가 같은지 확인하세요.':('연결 실패: '+(e.type||e.message)));});
  }catch(e){fail('연결 실패: '+(e.type||e.message));}
 };
 $('leaveRoom').onclick=()=>{if(state.host){state.connections.forEach(c=>send(c,{type:'reject',reason:'호스트가 방을 종료했습니다.'}));state.peer?.destroy();}else{send(state.hostConn,{type:'leave'});state.peer?.destroy();}resetNetwork();show('stageScreen');};function resetNetwork(){state.solo=false;state.peer=null;state.host=false;state.players=[];state.connections.clear();state.hostConn=null;state.isReady=false;}
