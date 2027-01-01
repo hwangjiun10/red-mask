@@ -27,6 +27,7 @@
 #jumpscare{padding:0;background:#000;overflow:hidden}#jumpscare canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;animation:lunge 3s cubic-bezier(.1,.9,.2,1) both}@keyframes lunge{0%{transform:scale(.25)}12%{transform:scale(1.15)}18%{transform:scale(1.1) translate(-3%,2%) rotate(-3deg)}26%{transform:scale(1.2) translate(3%,-2%) rotate(3deg)}36%{transform:scale(1.18) translate(-2%,0)}100%{transform:scale(1.6)}}@media(prefers-reduced-motion:reduce){#jumpscare canvas{animation:none}}
 body.touch #gameScreen.info .side-hud{top:84px;max-height:calc(100% - 210px);overflow:auto;z-index:9}
 .dialogue-close{flex-shrink:0;align-self:flex-start;margin-left:auto;border:1px solid #92747a;border-radius:6px;background:#30242b;color:#f3e9e5;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}.dialogue-close:active{background:#67333c}
+.dialogue{left:var(--dialogue-map-left,0px);right:var(--dialogue-map-right,0px);bottom:var(--dialogue-map-bottom,0px);border-radius:8px 8px 0 0;margin:0;box-shadow:0 -5px 22px #0009}
 </style>
 <style>.portrait,.cinematic-portrait{overflow:hidden}.portrait canvas,.cinematic-portrait canvas{display:block}.map-legend{font-size:10px;color:#c9bdc4;line-height:1.5}@media(max-width:760px){.side-hud{display:flex;position:absolute;top:48px;right:6px;width:132px;z-index:3;padding:4px;background:#151218e8;border:1px solid #53444a;border-radius:6px;overflow:visible;pointer-events:none}.side-hud>*:not(.mini-map){display:none}.mini-map{padding:3px}.map-legend{font-size:8px}} 
 .guide-banner{position:absolute;z-index:3;left:12px;top:12px;width:min(440px,calc(100% - 170px));padding:10px 13px;border:1px solid #79606a;border-radius:8px;background:linear-gradient(135deg,#17131bea,#09090de8);box-shadow:0 6px 22px #0009;pointer-events:none;backdrop-filter:blur(3px)}
@@ -598,9 +599,20 @@ const marks={door:['#e6b36e','D'],exit:['#e6b36e','D'],locker:['#72b9db','L'],np
 for(const o of [...(decorSets[state.game.map]||[]).filter(o=>o.type==='locker'),...activeObjects()]){if(o.easter)continue;const a=idMarks[o.id]||marks[o.type];if(!a)continue;const px=Math.round(o.x*sx),py=Math.round(o.y*sy);x.fillStyle='#17141b';x.fillRect(px-4,py-4,9,9);x.fillStyle=a[0];x.fillRect(px-3,py-3,7,7);x.fillStyle='#18151a';x.font='bold 7px monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(a[1],px,py+1);}
 for(const p of state.game.players){x.fillStyle=p.id===myPlayerId()?'#fff0a5':'#73b6bc';x.fillRect(p.x*sx-2,p.y*sy-2,5,5);}if(state.game.enemy.active){const e=state.game.enemy;x.fillStyle='#f04b58';x.fillRect(e.x*sx-2,e.y*sy-2,5,5);}}
 function setReading(active){if(state.host){return;}send(state.hostConn,{type:'reading',active:!!active});}
-function showDialogue(name,text,portrait='◈',targetId=interactionTargetId||myPlayerId()){if(targetId!==myPlayerId()){if(state.host)send(state.connections.get(targetId),{type:'dialogue',name,text,portrait});return;}$('dialogueName').textContent=name;$('dialogueText').textContent=text;portraitInto($('dialoguePortrait'),name);$('dialogueBox').classList.remove('hidden');state.localDialogueActive=true;state.keys={};setReading(true);}
+function showDialogue(name,text,portrait='◈',targetId=interactionTargetId||myPlayerId()){if(targetId!==myPlayerId()){if(state.host)send(state.connections.get(targetId),{type:'dialogue',name,text,portrait});return;}$('dialogueName').textContent=name;$('dialogueText').textContent=text;portraitInto($('dialoguePortrait'),name);$('dialogueBox').classList.remove('hidden');alignDialogueToMap();state.localDialogueActive=true;state.keys={};setReading(true);}
 function closeDialogue(){$('dialogueBox').classList.add('hidden');state.localDialogueActive=false;state.keys={};setReading(false);}
 $('dialogueClose').onclick=()=>closeDialogue();
+function alignDialogueToMap(){
+ const canvas=$('gameCanvas'),wrap=canvas.parentElement,box=$('dialogueBox');
+ const c=canvas.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+ if(!w.width||!w.height||!c.width||!c.height)return;
+ box.style.setProperty('--dialogue-map-left',Math.max(0,c.left-w.left)+'px');
+ box.style.setProperty('--dialogue-map-right',Math.max(0,w.right-c.right)+'px');
+ box.style.setProperty('--dialogue-map-bottom',Math.max(0,w.bottom-c.bottom)+'px');
+}
+window.addEventListener('resize',alignDialogueToMap);
+if(typeof ResizeObserver!=='undefined'){const dialogueMapObserver=new ResizeObserver(alignDialogueToMap);dialogueMapObserver.observe($('gameCanvas'));dialogueMapObserver.observe($('gameCanvas').parentElement);}
+
 function broadcastStory(title,text,portrait){if(state.host){showCinematic(title,text,portrait);state.connections.forEach(c=>send(c,{type:'story',title,text,portrait}));}}
 function showCinematic(title,text,portrait='🎙',localOnly=false){clearInterval(filmTimer);$('introFilm').style.display='none';$('cinPortrait').style.display='';$('cinTitle').style.display='';$('cinText').style.display='';$('cinNext').textContent='계속';$('cinTitle').textContent=title;$('cinText').textContent=text;portraitInto($('cinPortrait'),'최정수');$('cinematic').classList.remove('hidden');state.keys={};if(localOnly){state.localCinematicActive=true;setReading(true);}else{state.localCinematicActive=false;setReading(false);if(state.game)state.game.cinematicActive=true;}}
 function showCinematicTo(targetId,title,text,portrait='🎙'){if(targetId===myPlayerId())showCinematic(title,text,portrait,true);else if(state.host)send(state.connections.get(targetId),{type:'privateStory',title,text,portrait});}
