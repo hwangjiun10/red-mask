@@ -25,6 +25,7 @@
 @media(max-width:430px){.stage-grid{grid-template-columns:repeat(4,1fr)}.game-canvas{width:100%;max-height:none}.hud .roomtag{display:none}.brand{font-size:48px}}
 @media (pointer:coarse){.mobile-controls{display:flex}.mobile-controls button{touch-action:none;user-select:none;-webkit-user-select:none}}
 #jumpscare{padding:0;background:#000;overflow:hidden}#jumpscare canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;animation:lunge 3s cubic-bezier(.1,.9,.2,1) both}@keyframes lunge{0%{transform:scale(.25)}12%{transform:scale(1.15)}18%{transform:scale(1.1) translate(-3%,2%) rotate(-3deg)}26%{transform:scale(1.2) translate(3%,-2%) rotate(3deg)}36%{transform:scale(1.18) translate(-2%,0)}100%{transform:scale(1.6)}}@media(prefers-reduced-motion:reduce){#jumpscare canvas{animation:none}}
+body.touch #gameScreen.info .side-hud{top:84px;max-height:calc(100% - 210px);overflow:auto;z-index:9}
 </style>
 <style>.portrait,.cinematic-portrait{overflow:hidden}.portrait canvas,.cinematic-portrait canvas{display:block}.map-legend{font-size:10px;color:#c9bdc4;line-height:1.5}@media(max-width:760px){.side-hud{display:flex;position:absolute;top:48px;right:6px;width:132px;z-index:3;padding:4px;background:#151218e8;border:1px solid #53444a;border-radius:6px;overflow:visible;pointer-events:none}.side-hud>*:not(.mini-map){display:none}.mini-map{padding:3px}.map-legend{font-size:8px}} 
 .guide-banner{position:absolute;z-index:3;left:12px;top:12px;width:min(440px,calc(100% - 170px));padding:10px 13px;border:1px solid #79606a;border-radius:8px;background:linear-gradient(135deg,#17131bea,#09090de8);box-shadow:0 6px 22px #0009;pointer-events:none;backdrop-filter:blur(3px)}
@@ -33,6 +34,21 @@
 .guide-banner p{font-size:11px;line-height:1.55;color:#d3c8c7;margin:4px 0 0}
 .guide-route{margin-top:6px;padding-top:5px;border-top:1px solid #ffffff22;color:#e5c8a4;font-size:10px;letter-spacing:.02em;line-height:1.5}
 @media(max-width:760px){.guide-banner{left:7px;top:7px;width:calc(100% - 151px);padding:7px 8px;border-radius:6px}.guide-kicker{font-size:8px}.guide-banner b{font-size:11px}.guide-banner p{font-size:9px;line-height:1.4}.guide-route{font-size:8px;margin-top:4px;padding-top:4px}}
+#stamina{position:absolute;z-index:6;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;font-size:10px;color:#eee;pointer-events:none}
+#stamina b{display:block;width:120px;height:8px;background:#0009;border:1px solid #887;border-radius:4px;overflow:hidden}#stamina i{display:block;height:100%}
+body.touch #gameScreen .game-shell{position:fixed;inset:0;width:auto;height:auto;max-width:none;margin:0;border:0;border-radius:0;display:flex;flex-direction:column}
+body.touch .game-bottom{display:none}body.touch .game-top{height:40px;min-height:40px;padding:0 max(8px,env(safe-area-inset-left))}body.touch .game-top .tiny,body.touch .game-top .title-mini{display:none}
+body.touch .game-main{display:block;position:relative;flex:1;min-height:0}body.touch .canvas-wrap{position:absolute;inset:0;display:block}
+body.touch #gameCanvas{position:absolute;max-width:none;max-height:none;border:0}
+body.touch .guide-banner{width:min(300px,62%);padding:5px 8px;pointer-events:none}body.touch .guide-banner p,body.touch .guide-route,body.touch .guide-kicker{display:none}
+body.touch .side-hud{display:flex;position:absolute;right:6px;top:6px;width:104px;padding:3px;z-index:7;background:#151218e0;overflow:auto;max-height:70%;pointer-events:none}body.touch .side-hud>*:not(.mini-map){display:none}body.touch .map-legend{display:none}body.touch .mini-map canvas{width:100%;height:auto}
+body.touch #gameScreen.info .side-hud{width:min(260px,80%);pointer-events:auto}body.touch #gameScreen.info .side-hud>*{display:block}body.touch #gameScreen.info .map-legend{display:block}
+#touchBar{position:absolute;z-index:8;left:6px;top:50px;display:flex;gap:5px}#touchBar button{font-size:11px;padding:5px 8px;background:#1a151dd9;color:#eee;border:1px solid #66545c;border-radius:6px}
+body.touch .mobile-controls{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:9;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;padding:0;background:none;border:0}
+body.touch .dpad,body.touch .mobile-actions{pointer-events:auto;touch-action:none}
+body.touch .dpad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(3,48px);grid-template-areas:'. u .' 'l . r' '. d .';gap:0}body.touch .dpad .up{grid-area:u}body.touch .dpad .left{grid-area:l}body.touch .dpad .right{grid-area:r}body.touch .dpad .down{grid-area:d}body.touch .dpad button{width:48px;height:48px;opacity:.75;pointer-events:none}
+body.touch .mobile-actions{display:grid;grid-template-columns:repeat(2,62px);gap:8px}body.touch .mobile-actions button{width:62px;height:62px;border-radius:50%;opacity:.82;padding:0}body.touch .mobile-actions .interact{grid-column:2}
+body.touch #stamina{bottom:auto;top:84px;left:8px;transform:none}
 </style></head>
 <body>
 <div id="app">
@@ -65,26 +81,26 @@
       <div class="spread"><div><div class="eyebrow">CHAPTER SELECT</div><div class="section-title">이야기 선택</div></div><div class="row"><span class="tiny" id="stagePlayer"></span><button class="ghost small" id="backAvatar">← 캐릭터</button></div></div>
       <p class="muted" style="font-size:13px;margin:8px 0 17px">잠들어 있던 여덟 개의 이야기. 첫 번째 기록만 열려 있다.</p>
       <div class="stage-grid" id="stageGrid"></div>
-      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="ghost small" id="soloPlay">혼자 플레이</button><button class="primary" id="openCreateRoom">방 만들기 · 2~4인</button><button class="ghost small" id="joinExisting">친구가 만든 방 참가하기</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="primary" id="soloPlay">혼자 플레이</button><button class="ghost small" id="joinExisting">친구가 만든 방 참가하기</button></div>
       <div class="divider"></div><div class="spread"><span class="tiny">CHAPTER 01 · 약 14–16분 · 1인 / 2~4인 협동</span><button class="ghost small" id="stageSettings">환경 설정</button></div>
     </div>
   </section>
   <section class="screen hidden" id="roomCreateScreen">
     <div class="panel" style="max-width:520px">
       <div class="eyebrow">CREATE PRIVATE ROOM</div><div class="section-title">방 만들기</div><p class="muted" style="font-size:13px">친구들이 비밀번호를 입력해 입장할 수 있는 비공개 방입니다.</p>
-      <div class="stack"><label class="tiny">방 이름</label><input id="roomName" maxlength="18" value="마지막 녹음"/><label class="tiny">방 비밀번호</label><input id="roomPassword" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="숫자 비밀번호 설정" oninput="this.value=this.value.replace(/[^0-9]/g,'')"/><div class="warning">온라인 협동에는 인터넷 연결이 필요합니다. 방장은 게임 세션을 유지하는 동안 브라우저를 켜두어야 합니다.</div><div class="row"><button class="ghost" id="cancelCreate">취소</button><button class="primary" id="createRoom" style="flex:1">방 생성</button></div><div class="tiny" id="createStatus"></div></div>
+      <div class="stack"><label class="tiny">방 이름</label><input id="roomName" maxlength="18" value="마지막 녹음"/><label class="tiny">방 비밀번호</label><input id="roomPassword" type="password" maxlength="16" placeholder="비밀번호 설정"/><div class="warning">온라인 협동에는 인터넷 연결이 필요합니다. 방장은 게임 세션을 유지하는 동안 브라우저를 켜두어야 합니다.</div><div class="row"><button class="ghost" id="cancelCreate">취소</button><button class="primary" id="createRoom" style="flex:1">방 생성</button></div><div class="tiny" id="createStatus"></div></div>
     </div>
   </section>
   <section class="screen hidden" id="roomJoinScreen">
     <div class="panel" style="max-width:520px">
       <div class="eyebrow">JOIN PRIVATE ROOM</div><div class="section-title">방 참가하기</div>
-      <div class="stack"><input id="joinCode" type="hidden"/><label class="tiny">방 비밀번호</label><input id="joinPassword" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="16" placeholder="숫자 비밀번호" oninput="this.value=this.value.replace(/[^0-9]/g,'')"/><div class="row"><button class="ghost" id="cancelJoin">취소</button><button class="primary" id="joinRoom" style="flex:1">입장하기</button></div><div class="tiny" id="joinStatus"></div><div class="tiny">비밀번호만 입력하면 입장할 수 있습니다.</div></div>
+      <div class="stack"><label class="tiny">방 코드</label><input id="joinCode" maxlength="24" placeholder="예: RM-58321"/><label class="tiny">방 비밀번호</label><input id="joinPassword" type="password" maxlength="16" placeholder="방 비밀번호"/><div class="row"><button class="ghost" id="cancelJoin">취소</button><button class="primary" id="joinRoom" style="flex:1">입장하기</button></div><div class="tiny" id="joinStatus"></div></div>
     </div>
   </section>
   <section class="screen hidden" id="lobbyScreen">
     <div class="panel" style="max-width:760px">
       <div class="lobby-header"><div><div class="eyebrow">CO-OP LOBBY</div><div class="section-title" id="lobbyRoomName">마지막 녹음</div></div><div class="stack" style="align-items:flex-end;gap:4px"><span class="status-pill wait" id="lobbyStatus">대기 중</span><b id="playerCount">1 / 4</b></div></div>
-      <div class="spread" style="margin:14px 0"><span class="tiny">방 비밀번호</span><div class="row"><b id="lobbyCode" style="letter-spacing:.12em;color:#e8c7c5">—</b><button class="small ghost" id="copyCode">복사</button></div></div>
+      <div class="spread" style="margin:14px 0"><span class="tiny">방 코드</span><div class="row"><b id="lobbyCode" style="letter-spacing:.12em;color:#e8c7c5">—</b><button class="small ghost" id="copyCode">복사</button></div></div>
       <div class="grid2" id="playerSlots"></div>
       <div class="warning" style="margin-top:14px">호스트를 포함해 2명 이상 참가하고 모든 참가자가 준비해야 시작할 수 있습니다. 최대 4명까지 참여할 수 있습니다.</div>
       <div class="row" style="margin-top:16px"><button class="ghost" id="leaveRoom">방 나가기</button><button class="ghost" id="readyBtn" style="flex:1">준비하기</button><button class="primary" id="hostStart" style="flex:1" disabled>게임 시작</button></div>
@@ -110,7 +126,7 @@
   </section>
   <section class="screen hidden" id="endingScreen"><div class="panel" style="max-width:700px;text-align:center"><div class="eyebrow">CHAPTER CLEAR</div><div class="brand" style="font-size:54px">LAST <span>RECORDING</span></div><p style="line-height:2;color:#e2d7d5">사람들은 괴물이라고 불렀지만,<br/>그곳에는 누군가의 기억이 남아 있었다.</p><div class="divider"></div><div class="grid2"><div class="objective"><h3>수집한 기록</h3><p id="endingRecords">0 / 5</p><p class="tiny" id="endingSecrets">숨겨진 흔적 0 / 4</p></div><div class="objective"><h3>팀 생존 기록</h3><p id="endingLives">—</p></div></div><button class="primary" id="endingHome" style="margin-top:18px">타이틀로 돌아가기</button></div></section>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -149,85 +165,46 @@ function drawAvatar(c,a){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.he
 renderOptions();drawAvatar($('avatarCanvas'),state.avatar);$('playerName').addEventListener('input',e=>state.name=e.target.value.trim().slice(0,12)||'플레이어');
 $('startBtn').onclick=()=>{show('customScreen');};$('backTitle').onclick=()=>show('titleScreen');$('saveAvatar').onclick=()=>{state.name=$('playerName').value.trim()||'플레이어';$('stagePlayer').textContent=state.name;buildStages();show('stageScreen');};$('backAvatar').onclick=()=>show('customScreen');
 function buildStages(){const grid=$('stageGrid');grid.innerHTML='';for(let n=1;n<=8;n++){const b=document.createElement('button');b.className='stage-card'+(n>1?' locked':'');if(n===1)b.innerHTML=`<div class="thumb"><div class="mask-thumb"><div class="head"></div></div></div><div class="label"><strong>1단계 · 빨간마스크</strong><small>마지막 녹음 · OPEN</small></div>`;else b.innerHTML=`<div class="thumb"><div class="question">?</div></div><div class="label"><strong>${n}단계</strong><small>아직 밝혀지지 않은 이야기</small></div>`;b.onclick=()=>{if(n===1)show('roomCreateScreen');};grid.appendChild(b);}}
-$('openCreateRoom').onclick=()=>{setCreateStatus('');show('roomCreateScreen');};$('joinExisting').onclick=()=>show('roomJoinScreen');$('stageSettings').onclick=()=>settingsModal('환경 설정');$('settingsBtn').onclick=()=>settingsModal('환경 설정');function settingsModal(title){const layer=document.createElement('div');layer.className='modal';layer.style.position='fixed';layer.innerHTML=`<div class="modal-box"><h3>${title}</h3><label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="soundToggle" style="width:auto" ${state.settings.sound?'checked':''}/> 효과음 및 환경음</label><label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="musicToggle" style="width:auto" ${state.settings.music?'checked':''}/> 배경 음악</label><label style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0"><span>전체 음량</span><b id="volumeValue">${state.settings.volume}%</b></label><input type="range" id="volumeSlider" min="0" max="100" step="1" value="${state.settings.volume}" style="width:100%;accent-color:#c34250"/><label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="scareToggle" style="width:auto" ${state.settings.jumpscare?'checked':''}/> 점프스케어 연출 사용</label><div class="modal-actions"><button class="primary" id="saveSettings">저장</button></div></div>`;document.body.appendChild(layer);const slider=layer.querySelector('#volumeSlider'),value=layer.querySelector('#volumeValue');slider.oninput=()=>value.textContent=slider.value+'%';layer.querySelector('#saveSettings').onclick=()=>{state.settings.sound=layer.querySelector('#soundToggle').checked;state.settings.music=layer.querySelector('#musicToggle').checked;state.settings.volume=Number(slider.value);state.settings.jumpscare=layer.querySelector('#scareToggle').checked;applyAudioSettings();layer.remove();};}
+$('joinExisting').onclick=()=>show('roomJoinScreen');$('stageSettings').onclick=()=>settingsModal('환경 설정');$('settingsBtn').onclick=()=>settingsModal('환경 설정');function settingsModal(title){const layer=document.createElement('div');layer.className='modal';layer.style.position='fixed';layer.innerHTML=`<div class="modal-box"><h3>${title}</h3><label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="soundToggle" style="width:auto" ${state.settings.sound?'checked':''}/> 효과음 및 환경음</label><label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="musicToggle" style="width:auto" ${state.settings.music?'checked':''}/> 배경 음악</label><label style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0"><span>전체 음량</span><b id="volumeValue">${state.settings.volume}%</b></label><input type="range" id="volumeSlider" min="0" max="100" step="1" value="${state.settings.volume}" style="width:100%;accent-color:#c34250"/><label style="display:flex;gap:8px;align-items:center;margin:14px 0"><input type="checkbox" id="scareToggle" style="width:auto" ${state.settings.jumpscare?'checked':''}/> 점프스케어 연출 사용</label><div class="modal-actions"><button class="primary" id="saveSettings">저장</button></div></div>`;document.body.appendChild(layer);const slider=layer.querySelector('#volumeSlider'),value=layer.querySelector('#volumeValue');slider.oninput=()=>value.textContent=slider.value+'%';layer.querySelector('#saveSettings').onclick=()=>{state.settings.sound=layer.querySelector('#soundToggle').checked;state.settings.music=layer.querySelector('#musicToggle').checked;state.settings.volume=Number(slider.value);state.settings.jumpscare=layer.querySelector('#scareToggle').checked;applyAudioSettings();layer.remove();};}
 $('cancelCreate').onclick=()=>show('stageScreen');$('cancelJoin').onclick=()=>show('stageScreen');
 // Multiplayer rooms use PeerJS WebRTC data channels. The host owns the authoritative game state.
-// Shared WebRTC configuration for host and guests.
-// Optional TURN relay for networks that block direct WebRTC connections.
-function relayConfig(){try{const v=JSON.parse(localStorage.getItem('redmask.turn')||'null');return v&&/^turns?:[^\s]+$/i.test(v.url)&&v.username&&v.credential?v:null;}catch{return null;}}
-const rtcOptions=()=>{const relay=relayConfig();return {host:'0.peerjs.com',port:443,secure:true,path:'/',debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'},...(relay?[{urls:relay.url,username:relay.username,credential:relay.credential}]:[])]}};};
-function configureRelay(){const old=relayConfig();const url=prompt('TURN 서버 주소 (예: turns:서버:443). 비우면 릴레이 설정 삭제',old?.url||'');if(url===null)return;if(!url.trim()){localStorage.removeItem('redmask.turn');return;}if(!/^turns?:[^\s]+$/i.test(url.trim())){alert('올바른 TURN 주소를 입력하세요.');return;}const username=prompt('TURN 사용자 이름',old?.username||'');if(!username)return;const credential=prompt('TURN 비밀번호 또는 인증 키');if(!credential)return;localStorage.setItem('redmask.turn',JSON.stringify({url:url.trim(),username,credential}));alert('이 기기에 릴레이 설정을 저장했습니다. 방을 다시 연결하세요.');}
-
-function peerAvailable(){return typeof Peer!=='undefined';}
-// Password maps to a short, stable PeerJS room address. The host still checks the password.
-async function roomIdFromPassword(password){
- if(!window.crypto?.subtle)throw Error('HTTPS 연결이 필요합니다.');
- const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('redmask-room-v6:'+password.trim().normalize('NFC')));
- const n=new DataView(hash).getUint32(0)%1000000;
- return String(n).padStart(6,'0');
+// 중계 서버(MQTT over WebSocket) 방식 연결: P2P가 막힌 와이파이·모바일망에서도 접속됩니다.
+const RELAYS=window.RM_RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+class Peer{
+ constructor(id){this.id=id||'g-'+Math.random().toString(36).slice(2,12);this.h={};this.conns=new Map();this.opened=false;
+  this.clients=window.mqtt?RELAYS.map(url=>{const c=mqtt.connect(url,{connectTimeout:8000,reconnectPeriod:2000,keepalive:30});
+   c.on('connect',()=>c.subscribe(this.topic(this.id),err=>{if(!err&&!this.opened){this.opened=true;this.emit('open',this.id);}}));
+   c.on('error',()=>{});c.on('message',(t,buf)=>{try{this.receive(c,JSON.parse(buf.toString()));}catch(e){console.error(e);}});return c;}):[];
+  this.boot=setTimeout(()=>{if(!this.opened)this.emit('error',{type:'network'});},10000);
+  this.beat=setInterval(()=>{for(const n of this.conns.values()){if(!n.open)continue;if(Date.now()-n.seen>30000)n.drop();else n.post('ping');}},2000);}
+ topic(id){return 'redmask-relay-v1/'+id;}
+ on(e,f){this.h[e]=f;} emit(e,a){this.h[e]?.(a);}
+ link(remote,client){const peer=this,n={peer:remote,client,open:false,seen:Date.now(),h:{},
+  on(e,f){this.h[e]=f;},emit(e,a){this.h[e]?.(a);},
+  post(k,d){const msg=JSON.stringify({f:peer.id,k,d});for(const c of this.client?[this.client]:peer.clients)if(c.connected)c.publish(peer.topic(remote),msg);},
+  send(d){if(this.open)this.post('data',d);},
+  drop(){clearInterval(this.retry);if(peer.conns.get(remote)!==this)return;peer.conns.delete(remote);const was=this.open;this.open=false;if(was)this.emit('close');},
+  close(){if(this.open)this.post('bye');this.drop();}};this.conns.set(remote,n);return n;}
+ connect(id){const n=this.link(id,null),start=Date.now();const knock=()=>{if(Date.now()-start>20000){clearInterval(n.retry);this.conns.delete(id);n.emit('error');return;}n.post('syn');};n.retry=setInterval(knock,1500);knock();return n;}
+ receive(client,m){let n=this.conns.get(m.f);
+  if(m.k==='syn'){if(!this.h.connection)return;if(!n){n=this.link(m.f,client);n.open=true;this.emit('connection',n);}n.seen=Date.now();n.post('ack');return;}
+  if(!n)return;n.seen=Date.now();
+  if(m.k==='ack'&&!n.open){clearInterval(n.retry);n.client=client;n.open=true;n.emit('open');}
+  else if(client!==n.client)return;else if(m.k==='data')n.emit('data',m.d);else if(m.k==='bye')n.drop();}
+ destroy(){clearTimeout(this.boot);clearInterval(this.beat);for(const n of [...this.conns.values()]){if(n.open)n.post('bye');clearInterval(n.retry);}this.conns.clear();this.h={};this.clients.forEach(c=>c.end());}
 }
-function makeRoomPeer(id){return new Promise((resolve,reject)=>{
- if(!window.Peer){reject(Error('연결 라이브러리를 불러오지 못했습니다.'));return;}
- let p,done=false,timer;
- const fail=e=>{if(done)return;done=true;clearTimeout(timer);try{p?.destroy();}catch{}reject(e);};
- try{p=id?new Peer(id,{host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0}):new Peer({host:'0.peerjs.com',port:443,path:'/',secure:true,debug:0});}catch(e){fail(e);return;}
- timer=setTimeout(()=>fail(Error('신호 서버 응답 시간 초과')),10000);
- p.on('open',()=>{if(done)return;done=true;clearTimeout(timer);resolve(p);});
- p.on('error',e=>{if(!done)fail(e);});
-});}
+function peerAvailable(){return typeof window.mqtt!=='undefined';}
 function setCreateStatus(t){$('createStatus').textContent=t;}function setJoinStatus(t){$('joinStatus').textContent=t;}
 $('soloPlay').onclick=()=>{resetNetwork();state.solo=true;state.host=true;state.myId='host';state.roomId='SOLO';state.roomName='혼자 플레이 · 마지막 녹음';state.players=[{id:'host',name:state.name,avatar:structuredClone(state.avatar),host:true,ready:true,lives:3}];updateLobby();show('lobbyScreen');};
-$('createRoom').onclick=async()=>{
- state.solo=false;const name=$('roomName').value.trim()||'마지막 녹음',pass=$('roomPassword').value.trim().normalize('NFC');
- if(!pass){setCreateStatus('숫자로 방 비밀번호를 설정해주세요.');return;}
- $('createRoom').disabled=true;setCreateStatus('방 서버에 연결하는 중…');
- try{
- const code=await roomIdFromPassword(pass),peer=await makeRoomPeer(code);
- state.peer=peer;state.host=true;state.roomId=code;state.roomName=name;state.password=pass;state.myId='host';state.isReady=false;state.connections.clear();
- state.players=[{id:'host',name:state.name,avatar:structuredClone(state.avatar),host:true,ready:true,lives:3}];
- peer.on('connection',conn=>{conn.on('data',data=>{if(data.type==='join'){if(data.password!==state.password){conn.send({type:'reject',reason:'비밀번호가 일치하지 않습니다.'});conn.close();return;}if(state.players.length>=4){conn.send({type:'reject',reason:'방 인원이 가득 찼습니다.'});conn.close();return;}const id=conn.peer;state.connections.set(id,conn);state.players.push({id,name:data.name||'플레이어',avatar:data.avatar||{},host:false,ready:false,lives:3});conn.send({type:'welcome',roomName:state.roomName,roomId:state.roomId,players:state.players,hostId:peer.id});updateLobby();broadcastLobby();}else if(data.type==='ready'){const p=state.players.find(p=>p.id===conn.peer);if(p)p.ready=!!data.ready;updateLobby();broadcastLobby();}else if(data.type==='input'&&state.game){state.game.inputs[conn.peer]=data.keys||{};}else if(data.type==='interact'&&state.game){handleInteract(conn.peer);}else if(data.type==='hide'&&state.game){const p=state.game.players.find(p=>p.id===conn.peer);if(p&&toggleLocker(p)){broadcastSnapshot();}}else if(data.type==='leave'){removePlayer(conn.peer);}});conn.on('close',()=>removePlayer(conn.peer));conn.on('error',()=>removePlayer(conn.peer));});
- peer.on('disconnected',()=>{if(state.peer===peer&&!peer.destroyed){$('lobbyMessage').textContent='신호 서버 연결 끊김 · 재연결 중…';try{peer.reconnect();}catch{$('lobbyMessage').textContent='신호 서버 재연결 실패. 방을 나갔다가 다시 생성하세요.';}}});
- peer.on('error',err=>{if(state.peer===peer)$('lobbyMessage').textContent='연결 오류: '+(err.type||err.message);});
- updateLobby();show('lobbyScreen');setCreateStatus('');
- }catch(e){setCreateStatus(e.type==='unavailable-id'?'같은 비밀번호의 방이 이미 있습니다.':('방 생성 실패: '+(e.type||e.message)));}finally{$('createRoom').disabled=false;}
-};
+$('createRoom').onclick=async()=>{state.solo=false;if(!peerAvailable()){setCreateStatus('온라인 연결 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.');return;}const name=$('roomName').value.trim()||'마지막 녹음',pass=$('roomPassword').value;if(!pass){setCreateStatus('방 비밀번호를 설정해주세요.');return;}$('createRoom').disabled=true;setCreateStatus('방 서버에 연결하는 중…');const code='RM-'+Math.floor(10000+Math.random()*89999);const peer=new Peer(code);state.peer=peer;state.host=true;state.roomId=code;state.roomName=name;state.password=pass;peer.on('open',id=>{state.myId='host';state.players=[{id:'host',name:state.name,avatar:structuredClone(state.avatar),host:true,ready:true,lives:3}];updateLobby();show('lobbyScreen');setCreateStatus('');$('createRoom').disabled=false;});peer.on('connection',conn=>{conn.on('data',data=>{if(data.type==='join'){if(data.password!==state.password){conn.send({type:'reject',reason:'비밀번호가 일치하지 않습니다.'});conn.close();return;}if(state.players.length>=4){conn.send({type:'reject',reason:'방 인원이 가득 찼습니다.'});conn.close();return;}const id=conn.peer;state.connections.set(id,conn);state.players.push({id,name:data.name||'플레이어',avatar:data.avatar||{},host:false,ready:false,lives:3});conn.send({type:'welcome',roomName:state.roomName,roomId:state.roomId,players:state.players,hostId:peer.id});updateLobby();broadcastLobby();}else if(data.type==='ready'){const p=state.players.find(p=>p.id===conn.peer);if(p)p.ready=!!data.ready;updateLobby();broadcastLobby();}else if(data.type==='input'&&state.game){state.game.inputs[conn.peer]=data.keys||{};}else if(data.type==='interact'&&state.game){handleInteract(conn.peer);}else if(data.type==='hide'&&state.game){const p=state.game.players.find(p=>p.id===conn.peer);if(p&&toggleLocker(p)){broadcastSnapshot();}}else if(data.type==='solved'&&state.game&&pendingPuzzle[conn.peer]===data.puzzle){delete pendingPuzzle[conn.peer];solvePuzzle(data.puzzle);}else if(data.type==='leave'){removePlayer(conn.peer);}});conn.on('close',()=>removePlayer(conn.peer));conn.on('error',()=>removePlayer(conn.peer));});peer.on('error',err=>{setCreateStatus('방 생성 실패: '+(err.type==='unavailable-id'?'방 코드 중복입니다. 다시 시도해주세요.':err.type||'연결 오류'));$('createRoom').disabled=false;});};
 function removePlayer(id){state.connections.delete(id);state.players=state.players.filter(p=>p.id!==id);if(state.game){state.game.players=state.game.players.filter(p=>p.id!==id);delete state.game.inputs[id];broadcastSnapshot();drawGame();}updateLobby();broadcastLobby();}
 function send(conn,msg){try{if(conn&&conn.open)conn.send(msg);}catch(e){}}
 function broadcastLobby(){for(const c of state.connections.values())send(c,{type:'lobby',players:state.players,roomName:state.roomName,roomId:state.roomId});}
-function updateLobby(){ $('lobbyRoomName').textContent=state.roomName;$('lobbyCode').textContent=state.password||'—';$('playerCount').textContent=`${state.players.length} / 4`;$('lobbyStatus').textContent=state.game?'게임 진행 중':'대기 중';$('playerSlots').innerHTML='';for(let i=0;i<4;i++){const p=state.players[i];const d=document.createElement('div');d.className='player-slot';if(p){d.innerHTML=`<div class="player-dot">${p.host?'♛':'✦'}</div><b style="font-size:13px">${escapeHtml(p.name)} ${p.host?'(HOST)':''}</b><span class="status-pill ${p.ready?'':'wait'}">${p.ready?'준비 완료':'준비 중'}</span>`;}else d.innerHTML=`<div style="font-size:24px;color:#5b535b">＋</div><span class="tiny">참가 대기 중</span>`;$('playerSlots').appendChild(d);}
+function updateLobby(){ $('lobbyRoomName').textContent=state.roomName;$('lobbyCode').textContent=state.roomId;$('playerCount').textContent=`${state.players.length} / 4`;$('lobbyStatus').textContent=state.game?'게임 진행 중':'대기 중';$('playerSlots').innerHTML='';for(let i=0;i<4;i++){const p=state.players[i];const d=document.createElement('div');d.className='player-slot';if(p){d.innerHTML=`<div class="player-dot">${p.host?'♛':'✦'}</div><b style="font-size:13px">${escapeHtml(p.name)} ${p.host?'(HOST)':''}</b><span class="status-pill ${p.ready?'':'wait'}">${p.ready?'준비 완료':'준비 중'}</span>`;}else d.innerHTML=`<div style="font-size:24px;color:#5b535b">＋</div><span class="tiny">참가 대기 중</span>`;$('playerSlots').appendChild(d);}
 $('hostStart').classList.toggle('hidden',!state.host);$('readyBtn').classList.toggle('hidden',state.host);const allReady=state.players.length>=(state.solo?1:2)&&state.players.every(p=>p.ready);$('hostStart').disabled=!allReady;$('lobbyMessage').textContent=state.host?(state.players.length<2&&!state.solo?'참가자가 1명 이상 더 필요합니다.':allReady?'모든 참가자가 준비되었습니다. 시작할 수 있습니다.':'모든 참가자가 준비 버튼을 눌러야 합니다.'):'호스트가 시작할 때까지 기다리세요.';}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('copyCode').onclick=()=>{navigator.clipboard?.writeText(state.password||'');$('lobbyMessage').textContent='방 비밀번호가 복사되었습니다.';};$('readyBtn').onclick=()=>{state.isReady=!state.isReady;$('readyBtn').textContent=state.isReady?'준비 취소':'준비하기';const mine=state.players.find(p=>p.id===state.myId);if(mine)mine.ready=state.isReady;send(state.hostConn,{type:'ready',ready:state.isReady});updateLobby();};
-$('joinRoom').onclick=async()=>{
- const pass=$('joinPassword').value.trim().normalize('NFC');if(!pass){setJoinStatus('숫자로 방 비밀번호를 입력해주세요.');return;}
- $('joinRoom').disabled=true;setJoinStatus('방 서버에 연결하는 중…');let peer=null,conn=null,joined=false,finished=false,timer;
- const fail=msg=>{if(finished||joined)return;finished=true;clearTimeout(timer);if(state.peer===peer){state.peer=null;state.hostConn=null;}try{peer?.destroy();}catch{}setJoinStatus(msg);$('joinRoom').disabled=false;};
- try{
- const code=await roomIdFromPassword(pass);
- peer=await makeRoomPeer(null);state.peer=peer;state.host=false;state.myId=peer.id;state.isReady=false;state.password=pass;
- setJoinStatus('방장에게 연결하는 중…');
- conn=peer.connect(code,{reliable:true,serialization:'json'});state.hostConn=conn;
- timer=setTimeout(()=>fail('방장 연결 시간 초과. 방장이 대기실에 있는지 확인하세요.'),15000);
- conn.on('open',()=>{setJoinStatus('입장 요청 중…');send(conn,{type:'join',name:state.name,avatar:state.avatar,password:pass});});
- conn.on('data',data=>{
- if(!data||typeof data!=='object')return;
- if(data.type==='reject'){if(!joined){fail(data.reason||'입장 거부');}else{setJoinStatus(data.reason||'방 연결 종료');show('stageScreen');}return;}
- if(data.type==='welcome'||data.type==='lobby'){
- if(finished)return;joined=true;clearTimeout(timer);state.roomId=data.roomId||code;state.roomName=data.roomName||'마지막 녹음';state.players=data.players||[];updateLobby();show('lobbyScreen');setJoinStatus('');$('joinRoom').disabled=false;return;
- }
- if(data.type==='countdown'){if(data.count>0){$('countNumber').textContent=data.count;$('lobbyCountdown').classList.remove('hidden');}else $('lobbyCountdown').classList.add('hidden');}
- if(data.type==='start'){state.players=data.players;startGame(data.game);}
- if(data.type==='snapshot'&&state.game)applySnapshot(data.game);
- if(data.type==='story')showCinematic(data.title,data.text,data.portrait);
- if(data.type==='dialogue')showDialogue(data.name,data.text,data.portrait);
- if(data.type==='scare'&&data.caught===state.myId)triggerScare(true);
- if(data.type==='end')showEnding(data.records,data.lives,data.easterEggs||[]);
- });
- conn.on('close',()=>{if(!joined){fail('방장 연결 실패. 비밀번호와 방 상태를 확인하세요.');return;}if(state.hostConn===conn){state.hostConn=null;setJoinStatus('방장과 연결이 끊겼습니다.');show('stageScreen');}});
- conn.on('error',()=>fail('방장과 연결하지 못했습니다. 다시 시도하세요.'));
- peer.on('error',e=>{if(!joined)fail(e.type==='peer-unavailable'?'해당 비밀번호의 활성 방을 찾지 못했습니다. 방장이 대기실에 있는지, 양쪽 비밀번호가 같은지 확인하세요.':'연결에 실패했습니다. 다시 시도하세요.');});
- }catch(e){fail('연결 실패: '+(e.type||e.message));}
-};
+$('copyCode').onclick=()=>{navigator.clipboard?.writeText(state.roomId);$('lobbyMessage').textContent='방 코드가 복사되었습니다.';};$('readyBtn').onclick=()=>{state.isReady=!state.isReady;$('readyBtn').textContent=state.isReady?'준비 취소':'준비하기';const mine=state.players.find(p=>p.id===state.myId);if(mine)mine.ready=state.isReady;send(state.hostConn,{type:'ready',ready:state.isReady});updateLobby();};
+$('joinRoom').onclick=()=>{if(!peerAvailable()){setJoinStatus('온라인 연결 라이브러리를 불러오지 못했습니다.');return;}const code=$('joinCode').value.trim().toUpperCase(),pass=$('joinPassword').value;if(!code||!pass){setJoinStatus('방 코드와 비밀번호를 입력해주세요.');return;}$('joinRoom').disabled=true;setJoinStatus('방에 접속하는 중…');const peer=new Peer();state.peer=peer;state.host=false;peer.on('open',id=>{state.myId=id;const conn=peer.connect(code,{reliable:true});state.hostConn=conn;conn.on('open',()=>send(conn,{type:'join',name:state.name,avatar:state.avatar,password:pass}));conn.on('data',data=>{if(data.type==='reject'){setJoinStatus(data.reason);conn.close();$('joinRoom').disabled=false;}if(data.type==='welcome'||data.type==='lobby'){state.roomId=data.roomId||code;state.roomName=data.roomName||'마지막 녹음';state.players=data.players||[];updateLobby();show('lobbyScreen');setJoinStatus('');$('joinRoom').disabled=false;}if(data.type==='countdown'){if(data.count>0){$('countNumber').textContent=data.count;$('lobbyCountdown').classList.remove('hidden');}else $('lobbyCountdown').classList.add('hidden');}if(data.type==='start'){state.players=data.players;startGame(data.game); }if(data.type==='puzzle'){showPuzzle(data.title,data.desc,data.puzzle);}if(data.type==='toast'){toast(data.text);}if(data.type==='pos'){applyPos(data);}if(data.type==='snapshot'){if(state.game)applySnapshot(data.game); }if(data.type==='story'){showCinematic(data.title,data.text,data.portrait);}if(data.type==='dialogue'){showDialogue(data.name,data.text,data.portrait);}if(data.type==='scare'&&data.caught===state.myId){triggerScare(true);}if(data.type==='end'){showEnding(data.records,data.lives,data.easterEggs||[]);}});conn.on('close',()=>{setJoinStatus('호스트와 연결이 끊어졌습니다.');show('stageScreen');});conn.on('error',()=>{setJoinStatus('방에 연결할 수 없습니다. 방 코드와 비밀번호를 확인하세요.');$('joinRoom').disabled=false;});});peer.on('error',err=>{setJoinStatus('접속 실패: '+(err.type||'연결 오류'));$('joinRoom').disabled=false;});};
 $('leaveRoom').onclick=()=>{if(state.host){state.connections.forEach(c=>send(c,{type:'reject',reason:'호스트가 방을 종료했습니다.'}));state.peer?.destroy();}else{send(state.hostConn,{type:'leave'});state.peer?.destroy();}resetNetwork();show('stageScreen');};function resetNetwork(){state.solo=false;state.peer=null;state.host=false;state.players=[];state.connections.clear();state.hostConn=null;state.isReady=false;}
 $('hostStart').onclick=()=>{if(!state.host||state.players.length<(state.solo?1:2)||!state.players.every(p=>p.ready))return;$('lobbyStatus').textContent='시작 준비';let count=5;$('lobbyCountdown').classList.remove('hidden');$('countNumber').textContent=count;$('lobbyMessage').textContent=`${count}초 후 시작합니다…`;const t=setInterval(()=>{count--;$('countNumber').textContent=count;$('lobbyMessage').textContent=count>0?`${count}초 후 시작합니다…`:'입장 중…';state.connections.forEach(c=>send(c,{type:'countdown',count}));if(count<=0){clearInterval(t);$('lobbyCountdown').classList.add('hidden');const g=createGameState();state.game=g;state.connections.forEach(c=>send(c,{type:'start',players:state.players,game:g}));startGame(g);}},1000);};
 // Map construction: compact pixel-art rooms connected by corridors.
@@ -259,19 +236,27 @@ const objectSets={lobby:[
 {id:'stair',x:36*16,y:18*16,type:'door',name:'2층 계단',label:'2층으로',target:'second',need:1},
 {id:'exit',x:5*16,y:4*16,type:'door',name:'정문',label:'잠긴 정문',need:99}
 ],second:[
+{id:'locker0',x:184,y:224,type:'locker',name:'사물함 1',label:'사물함 1'},
+{id:'locker1',x:216,y:224,type:'locker',name:'사물함 2',label:'사물함 2'},
+{id:'locker2',x:248,y:224,type:'locker',name:'사물함 3',label:'사물함 3'},
+{id:'locker3',x:280,y:224,type:'locker',name:'사물함 4',label:'사물함 4'},
 {id:'piano',x:19*16,y:7*16,type:'piano',name:'오래된 피아노',label:'피아노'},
 {id:'drawing',x:15*16+2,y:10*16+1,type:'clue',surface:'desk',name:'서아의 그림',label:'낡은 그림',text:'선생님과 아이가 손을 잡은 그림. “선생님이 가면을 쓰면 안 무서워요. 우리 노래 순서, 잊지 않을게요.” — 서아, 9살',item:'서아의 그림',mainRecord:true},
-{id:'scoreNote',x:15*16+14,y:10*16+1,type:'clue',surface:'desk',name:'접힌 악보 조각',label:'악보 조각',text:'합창 연습 악보. 연필로 적힌 음: 도, 미, 레, 솔. “서아가 겁날 때 부르는 노래”',item:'악보 조각'},
 {id:'archiveSlip',x:30*16+8,y:10*16+1,type:'clue',surface:'desk',name:'기록실 반송 쪽지',label:'반송 쪽지',text:'“출석부는 24명, 대피 확인서는 23명. 원본 테이프는 보관함에 둡니다.” — 박민지',item:'반송 쪽지'},
 {id:'photoEgg',x:36*16,y:8*16,type:'clue',name:'오래된 단체 사진',label:'단체 사진',text:'사진 속 아이들 뒤편에 관리인 최정수가 서 있다. 사진 뒷면에는 “별을 찾으면 약속도 찾을 수 있어요.”라고 적혀 있다.',item:'단체 사진의 뒷면',easter:true},
 {id:'tape2',x:36*16,y:10*16,type:'tape',name:'녹음테이프 2번',label:'테이프 보관함'},
 {id:'minji',x:25*16,y:17*16,type:'npc',name:'박민지',label:'기록실 직원',portrait:'박민지'},
 {id:'down',x:5*16,y:14*16,type:'door',name:'지하 계단',label:'지하로',target:'basement',need:3}
 ],basement:[
+{id:'locker0',x:280,y:240,type:'locker',name:'사물함 1',label:'사물함 1'},
+{id:'locker1',x:312,y:240,type:'locker',name:'사물함 2',label:'사물함 2'},
+{id:'locker2',x:344,y:240,type:'locker',name:'사물함 3',label:'사물함 3'},
+{id:'locker3',x:376,y:240,type:'locker',name:'사물함 4',label:'사물함 4'},
+
 {id:'generator',x:20*16,y:11*16,type:'generator',name:'비상 발전기',label:'발전기'},
-{id:'archive',x:8*16+2,y:9*16+1,type:'clue',surface:'desk',name:'사고 당시 직원 명단',label:'직원 명단',text:'[19:52 직원 확인] 미귀가: 한연화. 다른 필체: “한 명이 없다며 다시 들어감.”',item:'직원 명단',mainRecord:true},
+{id:'archive',x:8*16+2,y:9*16+1,type:'clue',surface:'desk',name:'사고 당시 직원 명단',label:'직원 명단',text:'[19:52 직원 확인] 미귀가: 한연화. 다른 필체: “한 명이 없다며 다시 들어감.”\n[직원 번호] 관리인 최정수 · 314',item:'직원 명단',mainRecord:true},
 {id:'wiringNote',x:16*16+8,y:10*16+1,type:'clue',surface:'desk',name:'발전기 연결 도면',label:'연결 도면',text:'도면에는 세 개의 연결점이 그려져 있다. 화살표는 오른쪽 연결점에서 시작해 왼쪽, 가운데 순으로 이어진다.',item:'발전기 연결 도면'},
-{id:'maintenanceLog',x:8*16+14,y:9*16+1,type:'clue',surface:'desk',name:'수리 담당자의 일지',label:'수리 일지',text:'“19:40 과부하로 정전. 비상 전원이 올라오지 않아 모듈을 떼어 점검하다 중단했다. 내가 미리 고쳤더라면.” — 최정수',item:'수리 담당자 일지'},
+{id:'maintenanceLog',x:8*16+14,y:9*16+1,type:'clue',surface:'desk',name:'수리 담당자의 일지',label:'수리 일지',text:'“19:40 과부하로 정전. 비상 전원이 올라오지 않아 모듈을 떼어 점검하다 중단했다. 내가 미리 고쳤더라면. 새는 증기 때문에 밸브 세 개를 잠가야 기록 캐비닛에 다가갈 수 있다.” — 최정수',item:'수리 담당자 일지'},
 {id:'wallEgg',x:3*16+8,y:13*16+8,type:'clue',surface:'wall',name:'벽 아래의 작은 별',label:'작은 별',text:'아이 키 높이에 연필로 그린 별이 있다. 아래에는 “여기서 기다리면 선생님이 꼭 와요.”라는 글씨가 희미하게 남아 있다.',item:'벽에 그린 별',easter:true},
 {id:'moduleA',x:11*16,y:6*16,type:'module',name:'전력 모듈 A',label:'전력 모듈 A'},
 {id:'moduleB',x:17*16,y:13*16,type:'module',name:'전력 모듈 B',label:'전력 모듈 B'},
@@ -279,36 +264,77 @@ const objectSets={lobby:[
 {id:'tape3',x:31*16,y:8*16,type:'tape',name:'마지막 카세트',label:'마지막 녹음'},
 {id:'up',x:36*16,y:18*16,type:'door',name:'3층 계단',label:'3층으로',target:'auditorium',need:5}
 ],auditorium:[
+{id:'locker0',x:368,y:302,type:'locker',name:'사물함 1',label:'사물함 1'},
+{id:'locker1',x:400,y:302,type:'locker',name:'사물함 2',label:'사물함 2'},
+{id:'locker2',x:432,y:302,type:'locker',name:'사물함 3',label:'사물함 3'},
+{id:'locker3',x:464,y:302,type:'locker',name:'사물함 4',label:'사물함 4'},
+
 {id:'stage',x:20*16,y:9*16,type:'stage',name:'대강당 무대',label:'무대 녹음기'},
-{id:'program',x:6*16+8,y:17*16+1,type:'clue',surface:'desk',name:'겨울 발표회 순서지',label:'공연 순서지',text:'마지막 순서 ‘한연화 선생님과 아이들’. 누군가 ‘서아 독창’ 네 글자를 지웠다.',item:'공연 순서지'},
-{id:'backstageNote',x:35*16+8,y:7*16+1,type:'clue',surface:'desk',name:'무대 뒤의 음성 메모',label:'음성 메모',text:'“서아가 독창이 무서워 객석으로 숨었어요. 선생님은 가면도 벗지 않고 내려갔어요.”',item:'무대 뒤 음성 메모'},
+{id:'program',x:104,y:273,type:'clue',surface:'desk',name:'공연 순서지',label:'공연 순서지',text:'마지막 순서 ‘한연화 선생님과 아이들’. 누군가 ‘서아 독창’ 네 글자를 지웠다. 여백에는 “그 아이가 숨은 자리를 찾아야 녹음이 완성된다”.',item:'공연 순서지'},
+{id:'backstageNote',x:568,y:113,type:'clue',surface:'desk',name:'무대 뒤 음성 메모',label:'음성 메모',text:'“서아는 셋째 줄, 무대를 바라보고 가장 왼쪽 의자 밑에 숨곤 했어요.”',item:'무대 뒤 음성 메모'},
+{id:'roster',x:104,y:130,type:'clue',surface:'desk',name:'객석 배치표',label:'배치표',text:'좌석 번호는 무대에서 가까운 줄부터, 무대를 바라보고 왼쪽에서 오른쪽으로 매긴다. 한 줄은 8석.',item:'객석 배치표'},
+{id:'cue',x:536,y:240,type:'clue',surface:'desk',name:'조명 큐 메모',label:'조명 메모',text:'마지막 곡 조명 세 가지. “빨강은 노랑 바로 다음. 파랑은 노랑보다 먼저.”',item:'조명 큐 메모'},
+{id:'seatbox',x:72,y:176,type:'panel',name:'번호 자물쇠 보관함',label:'잠긴 보관함'},
+{id:'console',x:232,y:302,type:'panel',name:'음향 조정 장치',label:'조정 장치'},
 {id:'seatEgg',x:10*16+8,y:16*16+8,type:'clue',surface:'seat',name:'17번 좌석의 스티커',label:'작은 스티커',text:'좌석 밑에 별 스티커가 붙어 있다. 앞면에는 ‘서아’, 뒷면에는 ‘기다려 줘서 고마워’라고 적혀 있다.',item:'17번 좌석 스티커',easter:true},
-{id:'exitfinal',x:35*16,y:18*16,type:'exit',name:'옥상 비상문',label:'비상문',need:7}
+{id:'exitfinal',x:35*16,y:18*16,type:'exit',name:'비상 출구',label:'비상문',need:7}
 ]};
 // Decorative furniture makes each room feel like a real, used facility.
 // These pieces are visual only; navigation corridors and puzzle objects remain accessible.
 const decorSets={lobby:[{id:'clock8_4',x:136,y:72,type:'clock'},{id:'notice11_4',x:184,y:72,type:'notice'},{id:'bench3_7',x:56,y:120,type:'bench'},{id:'bench3_10',x:56,y:168,type:'bench'},{id:'plant2_5',x:40,y:88,type:'plant'},{id:'plant2_12',x:40,y:200,type:'plant'},{id:'desk4_14',x:72,y:232,type:'desk'},{id:'rug7_13',x:120,y:216,type:'rug'},{id:'rug21_13',x:344,y:216,type:'rug'},{id:'counter16_12',x:264,y:200,type:'counter'},{id:'counter18_12',x:296,y:200,type:'counter'},{id:'shelf21_4',x:344,y:72,type:'shelf'},{id:'shelf23_4',x:376,y:72,type:'shelf'},{id:'shelf27_4',x:440,y:72,type:'shelf'},{id:'desk22_7',x:360,y:120,type:'desk'},{id:'stool22_8',x:360,y:136,type:'stool'},{id:'bench31_15',x:504,y:248,type:'bench'},{id:'bench34_15',x:552,y:248,type:'bench'},{id:'plant37_15',x:600,y:248,type:'plant'}],
-second:[{id:'locker0',x:456,y:208,type:'locker',name:'사물함 1',label:'사물함 1'},
-{id:'locker1',x:488,y:208,type:'locker',name:'사물함 2',label:'사물함 2'},
-{id:'locker2',x:520,y:208,type:'locker',name:'사물함 3',label:'사물함 3'},
-{id:'locker3',x:552,y:208,type:'locker',name:'사물함 4',label:'사물함 4'},
+second:[
 {id:'bookshelf14_4',x:232,y:72,type:'bookshelf'},{id:'bookshelf16_4',x:264,y:72,type:'bookshelf'},{id:'musicstand22_6',x:360,y:104,type:'musicstand'},{id:'stool16_8',x:264,y:136,type:'stool'},{id:'stool18_8',x:296,y:136,type:'stool'},{id:'stool20_8',x:328,y:136,type:'stool'},{id:'stool22_8',x:360,y:136,type:'stool'},{id:'stool16_9',x:264,y:152,type:'stool'},{id:'stool18_9',x:296,y:152,type:'stool'},{id:'stool20_9',x:328,y:152,type:'stool'},{id:'stool22_9',x:360,y:152,type:'stool'},{id:'desk15_10',x:248,y:168,type:'desk'},{id:'bookshelf27_4',x:440,y:72,type:'bookshelf'},{id:'bookshelf29_4',x:472,y:72,type:'bookshelf'},{id:'bookshelf31_4',x:504,y:72,type:'bookshelf'},{id:'bookshelf33_4',x:536,y:72,type:'bookshelf'},{id:'bookshelf28_7',x:456,y:120,type:'bookshelf'},{id:'bookshelf30_7',x:488,y:120,type:'bookshelf'},{id:'bookshelf32_7',x:520,y:120,type:'bookshelf'},{id:'desk30_10',x:488,y:168,type:'desk'},{id:'stool30_11',x:488,y:184,type:'stool'},{id:'bench21_18',x:344,y:296,type:'bench'},{id:'plant28_19',x:456,y:312,type:'plant'}],
-basement:[{id:'locker0',x:280,y:224,type:'locker',name:'사물함 1',label:'사물함 1'},
-{id:'locker1',x:312,y:224,type:'locker',name:'사물함 2',label:'사물함 2'},
-{id:'locker2',x:344,y:224,type:'locker',name:'사물함 3',label:'사물함 3'},
-{id:'locker3',x:376,y:224,type:'locker',name:'사물함 4',label:'사물함 4'},
-{id:'pipes2_6',x:40,y:104,type:'pipes'},{id:'pipes2_11',x:40,y:184,type:'pipes'},{id:'shelf3_4',x:56,y:72,type:'shelf'},{id:'shelf5_4',x:88,y:72,type:'shelf'},{id:'shelf7_4',x:120,y:72,type:'shelf'},{id:'shelf9_4',x:152,y:72,type:'shelf'},{id:'desk8_9',x:136,y:152,type:'desk'},{id:'boxes3_17',x:56,y:280,type:'boxes'},{id:'boxes5_17',x:88,y:280,type:'boxes'},{id:'desk16_10',x:264,y:168,type:'desk'},{id:'barrel24_9',x:392,y:152,type:'barrel'},{id:'shelf28_4',x:456,y:72,type:'shelf'},{id:'shelf30_4',x:488,y:72,type:'shelf'},{id:'shelf32_4',x:520,y:72,type:'shelf'},{id:'shelf34_4',x:552,y:72,type:'shelf'},{id:'shelf29_11',x:472,y:184,type:'shelf'},{id:'shelf31_11',x:504,y:184,type:'shelf'},{id:'shelf33_11',x:536,y:184,type:'shelf'},{id:'shelf29_14',x:472,y:232,type:'shelf'},{id:'shelf31_14',x:504,y:232,type:'shelf'},{id:'shelf33_14',x:536,y:232,type:'shelf'},{id:'desk29_17',x:472,y:280,type:'desk'},{id:'stool27_17',x:440,y:280,type:'stool'},{id:'stool31_17',x:504,y:280,type:'stool'}],
-auditorium:[{id:'locker0',x:488,y:192,type:'locker',name:'사물함 1',label:'사물함 1'},
-{id:'locker1',x:520,y:192,type:'locker',name:'사물함 2',label:'사물함 2'},
-{id:'locker2',x:552,y:192,type:'locker',name:'사물함 3',label:'사물함 3'},
-{id:'locker3',x:584,y:192,type:'locker',name:'사물함 4',label:'사물함 4'},
-{id:'curtain20_4',x:328,y:72,type:'curtain'},{id:'speaker13_9',x:216,y:152,type:'speaker'},{id:'speaker27_9',x:440,y:152,type:'speaker'},{id:'spotlight16_6',x:264,y:104,type:'spotlight'},{id:'spotlight24_6',x:392,y:104,type:'spotlight'},{id:'desk6_17',x:104,y:280,type:'desk'},{id:'desk35_7',x:568,y:120,type:'desk'},{id:'boxes4_4',x:72,y:72,type:'boxes'},{id:'boxes6_4',x:104,y:72,type:'boxes'},{id:'boxes32_4',x:520,y:72,type:'boxes'},{id:'boxes34_4',x:552,y:72,type:'boxes'},{id:'stool35_9',x:568,y:152,type:'stool'},{id:'stool37_9',x:600,y:152,type:'stool'}]};
+basement:[{id:'pipes2_6',x:40,y:104,type:'pipes'},{id:'pipes2_11',x:40,y:184,type:'pipes'},{id:'shelf3_4',x:56,y:72,type:'shelf'},{id:'shelf5_4',x:88,y:72,type:'shelf'},{id:'shelf7_4',x:120,y:72,type:'shelf'},{id:'shelf9_4',x:152,y:72,type:'shelf'},{id:'desk8_9',x:136,y:152,type:'desk'},{id:'boxes3_17',x:56,y:280,type:'boxes'},{id:'boxes5_17',x:88,y:280,type:'boxes'},{id:'desk16_10',x:264,y:168,type:'desk'},{id:'barrel24_9',x:392,y:152,type:'barrel'},{id:'shelf28_4',x:456,y:72,type:'shelf'},{id:'shelf30_4',x:488,y:72,type:'shelf'},{id:'shelf32_4',x:520,y:72,type:'shelf'},{id:'shelf34_4',x:552,y:72,type:'shelf'},{id:'shelf29_11',x:472,y:184,type:'shelf'},{id:'shelf31_11',x:504,y:184,type:'shelf'},{id:'shelf33_11',x:536,y:184,type:'shelf'},{id:'shelf29_14',x:472,y:232,type:'shelf'},{id:'shelf31_14',x:504,y:232,type:'shelf'},{id:'shelf33_14',x:536,y:232,type:'shelf'},{id:'desk29_17',x:472,y:280,type:'desk'},{id:'stool27_17',x:440,y:280,type:'stool'},{id:'stool31_17',x:504,y:280,type:'stool'}],
+auditorium:[{id:'curtain20_4',x:328,y:72,type:'curtain'},{id:'speaker13_9',x:216,y:152,type:'speaker'},{id:'speaker27_9',x:440,y:152,type:'speaker'},{id:'spotlight16_6',x:264,y:104,type:'spotlight'},{id:'spotlight24_6',x:392,y:104,type:'spotlight'},{id:'desk6_17',x:104,y:280,type:'desk'},{id:'desk35_7',x:568,y:120,type:'desk'},{id:'boxes4_4',x:72,y:72,type:'boxes'},{id:'boxes6_4',x:104,y:72,type:'boxes'},{id:'boxes32_4',x:520,y:72,type:'boxes'},{id:'boxes34_4',x:552,y:72,type:'boxes'},{id:'stool35_9',x:568,y:152,type:'stool'},{id:'stool37_9',x:600,y:152,type:'stool'}]};
 // Three straight rows of seats with a deliberate central aisle.
 for(let row=0;row<3;row++)for(let col=0;col<8;col++){
  const x=(10+col*2+(col>=4?3:0))*16+8,y=(12+row*2)*16+8;
  decorSets.auditorium.push({id:'seatRow'+row+'_'+col,x,y,type:'seat'});
 }
 
+// ── 층별 연결 미션 ──
+const STEPS={
+ lobby:[['lKey','찢어진 열쇠 꼬리표 3조각 찾기'],['lSafe','접수 금고 열기 (발표회 날짜를 확인)'],['lBreaker','퓨즈를 끼우고 차단기 3개를 30초 안에 올리기'],['fuse','비상 전력 패널 복구']],
+ second:[['sPages','흩어진 악보 낱장 3장 모으기'],['piano','서아의 노래를 피아노로 연주'],['tape2','녹음테이프 2번 확보'],['sSort','기록함을 사건 날짜순으로 정리']],
+ basement:[['generator','모듈·도면·일지로 발전기 복구'],['bValve','증기 밸브 3개를 30초 안에 잠그기'],['bCode','당직 사번으로 기록 캐비닛 열기'],['tape3','마지막 카세트 꺼내기']],
+ auditorium:[['aMask','붉은 가면 조각 3개 모으기'],['seat','서아의 좌석 번호로 보관함 열기'],['console','조명 순서를 맞춰 음향 장치 살리기'],['stage','무대에서 마지막 녹음 재생']]};
+const GROUP={lKey:{pieces:1,msg:'꼬리표를 맞추니 ‘접수 금고’ 글자가 보인다.'},sPages:{pieces:1,msg:'이어 붙인 악보에 “도 → 미 → 레 → 솔”, 그리고 “서아가 겁날 때 부르는 노래”라고 적혀 있다.'},aMask:{pieces:1,msg:'가면 안쪽에 선생님의 글씨가 있다. “아이가 숨은 자리의 번호가 보관함을 연다.” 잠긴 보관함이 눈에 들어온다.'},
+ lBreaker:{msg:'예비 퓨즈를 끼우고 차단기를 올렸다. 이제 전력 패널이 작동한다.'},bValve:{msg:'증기가 멎고 기록 캐비닛의 잠금판이 드러났다.'},lSafe:{msg:'금고 안에서 예비 퓨즈를 찾았다.'},sSort:{msg:'서랍이 열리고 지하 계단 열쇠가 나왔다.'},bCode:{msg:'캐비닛이 열렸다. 안쪽에 마지막 카세트가 있다.'}};
+const CODES={lSafe:{title:'접수 금고',desc:'네 자리 번호를 누르세요.',labels:[...'0123456789'],seq:[2,3,2,8]},
+ sSort:{title:'기록함 정리',desc:'오래된 기록부터 차례대로 누르세요.',labels:['출석부','공연 순서지','가스 검사표','실종 신고서'],seq:[3,2,1,4]},
+ bCode:{title:'기록 캐비닛',desc:'당직자의 직원 번호 세 자리를 누르세요.',labels:[...'0123456789'],seq:[4,2,5]}};
+const LOCKS={lSafe:['lKey','발표회 포스터'],fuse:['lBreaker'],lBreaker:['lSafe'],piano:['sPages'],sSort:['tape2','기록 정리 지침','반송 쪽지'],bValve:['generator'],bCode:['bValve','당직 근무표','직원 명단'],tape3:['bCode'],seatbox:['aMask']};
+{const add=(map,o)=>{const list=objectSets[map],m=buildMap(map),[wx,wy]=[o.x,o.y];
+  const free=(x,y)=>{for(const [dx,dy] of [[0,0],[-18,0],[18,0],[0,20],[0,-18]])if(playerBlocked(m,map,x+dx,y+dy))return false;return list.every(q=>Math.hypot(q.x-x,q.y-y)>46);};
+  for(let r=0;r<200;r+=8)for(let a=0;a<6.28;a+=.4){const x=Math.round(wx+Math.cos(a)*r),y=Math.round(wy+Math.sin(a)*r);if(free(x,y)){o.x=x;o.y=y;list.push(o);return;}}};
+ const piece=(map,g,n,x,y,name)=>add(map,{id:g+n,group:g,piece:true,type:'clue',x,y,name,label:name});
+ const sw=(map,g,n,x,y,name)=>add(map,{id:g+n,group:g,type:'panel',x,y,name,label:name});
+ const lock=(map,g,x,y,name)=>add(map,{id:g,code:true,type:'panel',x,y,name,label:name});
+ const note=(map,id,x,y,name,text)=>add(map,{id,type:'clue',surface:'desk',x,y,name,label:name,text,item:name});
+ piece('lobby','lKey',1,80,100,'꼬리표 조각');piece('lobby','lKey',2,380,90,'꼬리표 조각');piece('lobby','lKey',3,560,270,'꼬리표 조각');
+ note('lobby','lPoster',200,190,'발표회 포스터','겨울 발표회 12월 17일. 아래에 손글씨: “금고 번호는 잊지 않게 공연 날짜 네 자리.”');
+ lock('lobby','lSafe',200,240,'접수 금고');
+ sw('lobby','lBreaker',1,60,260,'차단기 A');sw('lobby','lBreaker',2,340,80,'차단기 B');sw('lobby','lBreaker',3,590,230,'차단기 C');
+ piece('second','sPages',1,70,160,'악보 낱장');piece('second','sPages',2,240,100,'악보 낱장');piece('second','sPages',3,580,280,'악보 낱장');
+ note('second','sNote',440,90,'기록 정리 지침','가스 안전 검사표 11월 2일, 공연 순서지 12월 10일, 출석부 12월 17일, 실종 신고서 12월 18일. “기록함은 오래된 것부터.”');
+ lock('second','sSort',540,90,'잠긴 기록함');
+ sw('basement','bValve',1,70,90,'증기 밸브 A');sw('basement','bValve',2,330,170,'증기 밸브 B');sw('basement','bValve',3,560,90,'증기 밸브 C');
+ note('basement','bNote',460,230,'당직 근무표','12월 17일 야간 당직: 최정수. 옆에 “캐비닛 번호는 당직자 사번”이라고 적혀 있다.');
+ lock('basement','bCode',540,200,'번호식 캐비닛');
+ piece('auditorium','aMask',1,70,230,'가면 조각');piece('auditorium','aMask',2,320,90,'가면 조각');piece('auditorium','aMask',3,570,230,'가면 조각');
+}
+function missionText(g){const list=STEPS[g.map]||[],i=list.findIndex(([f])=>!g.flags[f]);if(i<0)return '모든 미션 완료 · 다음 구역으로 이동하세요.';
+ const [f,t]=list[i],grp=Object.keys(GROUP).includes(f)&&GROUP[f].pieces?` (${(objectSets[g.map]||[]).filter(o=>o.group===f&&g.flags[o.id]).length}/3)`:'';return `미션 ${i+1}/${list.length} · ${t}${grp}`;}
+function finishMission(f){const g=state.game;g.flags[f]=true;if(f==='lSafe')g.inventory.push('예비 퓨즈');if(f==='lBreaker')g.inventory=g.inventory.filter(i=>i!=='예비 퓨즈');if(f==='sPages')g.inventory.push('악보 조각');log('미션 완료: '+(STEPS[g.map].find(s=>s[0]===f)||[,f])[1]);showDialogue('미션 완료',GROUP[f].msg,'최정수');}
+// true를 돌려주면 여기서 처리가 끝난 것
+function missionInteract(id,o){const g=state.game,need=LOCKS[o.id]||LOCKS[o.group];
+ if(['stair','down','up'].includes(o.id)&&(STEPS[g.map]||[]).some(([f])=>!g.flags[f])){sayTo(id,'아직 열리지 않는다. '+missionText(g));return true;}
+ if(need){const miss=need.find(n=>!g.flags[n]&&!g.inventory.includes(n));if(miss&&!g.flags[o.group||o.id]){const step=Object.values(STEPS).flat().find(s=>s[0]===miss);sayTo(id,step?'먼저: '+step[1]:`‘${miss}’ 기록이 필요하다.`);return true;}}
+ if(o.piece){g.flags[o.id]=true;const all=objectSets[g.map].filter(q=>q.group===o.group),n=all.filter(q=>g.flags[q.id]).length;if(n===all.length)finishMission(o.group);else sayTo(id,`${o.name} 획득 (${n}/${all.length})`);}
+ else if(o.group){if(g.flags[o.group]){sayTo(id,'이미 작동했다.');return true;}g.flags['t_'+o.id]=(g.clock||0)+30;const all=objectSets[g.map].filter(q=>q.group===o.group),n=all.filter(q=>g.flags['t_'+q.id]>(g.clock||0)).length;if(n===all.length)finishMission(o.group);else sayTo(id,`${o.name} 작동 (${n}/${all.length}) · 30초 안에 나머지도!`);}
+ else if(o.code){if(g.flags[o.id]){sayTo(id,'이미 열었다.');return true;}puzzleFor(id,CODES[o.id].title,CODES[o.id].desc,o.id);}
+ else return false;
+ if(state.host){broadcastSnapshot();drawGame();}return true;}
 function createGameState(){const ps=state.players.map((p,i)=>({id:p.id,name:p.name,avatar:p.avatar,x:(8+i*1.3)*16,y:14*16,lives:3,hidden:false,dir:'down'}));return {map:'lobby',players:ps,enemy:{x:33*16,y:5*16,spawnX:33*16,spawnY:5*16,active:false,warningTimer:0,warningElapsed:0,warningKind:'',grace:0,dir:'down',state:'idle',target:null,alert:0,path:[]},flags:{caretaker:false,fuse:false,piano:false,tape2:false,generator:false,tape3:false,stage:false},inventory:[],easterEggs:[],checkpoint:'lobby',storyIndex:0,phase:'intro',inputs:{},puzzle:null,finished:false,logs:['문화원에 도착했다.'],records:0,scareAt:0,frame:0};}
 let filmTimer=null;
 function queueEnemyWarning(g,kind){
@@ -318,16 +344,21 @@ function queueEnemyWarning(g,kind){
  log(kind==='second'?'기록실의 형광등이 불규칙하게 깜박인다.':'대강당의 무대 조명이 불안정하게 흔들린다.');
 }
 function drawRedMaskSprite(ctx,dir='down',frame=0){
+ // 플레이어와 같은 32×44 픽셀 몸체 위에 긴 머리·노란 코트·흰 얼굴·빨간 마스크
+ sprite(ctx,{hair:0,hairColor:'#1d1620',shirt:'#e0b42c',acc:0},dir,frame);
  const r=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
- const s=frame===1?2:frame===3?-2:0,side=dir==='left'?-2:dir==='right'?2:0,H='#08060a';
- r(7,3,18,6,H);r(5,6,22,22,H);r(4,14,4,22,H);r(25,12,3,26,H);
- r(9,18,14,8,'#5c0d18');r(7,24,18,12,'#7a101f');r(5,32,22,7,'#4a0a14');r(15,19,2,18,'#2b050c');
- for(let i=0;i<6;i++)r(5+i*4,39,2,i%2?3:1,'#4a0a14');
- r(3,19+s,3,15,'#cfc4c0');r(26,19-s,3,15,'#cfc4c0');r(3,34+s,1,4,'#e8ded8');r(5,34+s,1,3,'#e8ded8');r(26,34-s,1,3,'#e8ded8');r(28,34-s,1,4,'#e8ded8');
- r(10,39,4,3+(s>0),H);r(18,39,4,3+(s<0),H);
- if(dir!=='up'){r(9+side,7,14,13,'#b5142a');r(11+side,20,10,2,'#8c0e20');r(10+side,8,5,2,'#e8485a');
-  r(11+side,11,4,3,H);r(18+side,11,4,3,H);r(13+side,12,1,1,'#fff');r(19+side,12,1,1,'#fff');
-  r(11+side,17,10,1,H);r(10+side,16,1,1,H);r(21+side,16,1,1,H);r(16+side,7,1,4,H);r(17+side,10,1,2,H);r(12+side,4,2,9,H);}
+ const ink='#17151d',hair='#1d1620',gloss='#4a3d50',coat='#e0b42c',lit='#f6d766',dark='#a57c17',white='#f7f4f2',pale='#d9d3d6',red='#c4162c';
+ ctx.save();if(dir==='left'){ctx.translate(32,0);ctx.scale(-1,1)}
+ // 무릎까지 오는 노란 코트
+ r(8,23,17,14,ink);r(9,23,15,13,coat);r(10,24,2,11,lit);r(22,24,2,12,dark);r(9,35,15,1,dark);r(7,24,3,8,coat);r(23,24,3,8,coat);r(7,31,3,3,white);r(23,31,3,3,white);
+ if(dir==='up'){r(16,28,1,8,dark);r(6,8,21,21,hair);r(8,28,17,4,hair);r(10,32,3,3,hair);r(20,32,3,3,hair);r(11,8,2,17,gloss);}
+ else if(dir==='left'||dir==='right'){r(17,11,8,11,white);r(24,15,2,3,white);r(20,14,3,2,ink);r(19,17,7,5,red);r(19,17,7,1,'#ee5263');r(17,17,2,1,red);
+  r(6,8,11,23,hair);r(9,6,13,5,hair);r(15,10,3,9,hair);r(8,12,2,16,gloss);}
+ else{r(11,23,3,3,lit);r(19,23,3,3,lit);r(16,25,1,11,dark);r(17,27,1,1,ink);r(17,31,1,1,ink);
+  r(10,10,13,12,white);r(12,22,9,1,pale);r(12,14,3,2,ink);r(18,14,3,2,ink);
+  r(11,17,11,5,red);r(11,17,11,1,'#ee5263');r(12,20,9,1,'#8e0d1f');r(10,16,1,2,red);r(22,16,1,2,red);
+  r(9,7,15,4,hair);r(12,11,3,1,hair);r(6,9,4,22,hair);r(23,9,4,22,hair);r(7,31,2,3,hair);r(24,31,2,3,hair);r(7,13,1,14,gloss);r(25,13,1,14,gloss);}
+ ctx.restore();
 }
 function drawRedMaskActor(c,e,frame=0,alpha=1){
  const X=Math.round(e.x),Y=Math.round(e.y);
@@ -336,9 +367,9 @@ function drawRedMaskActor(c,e,frame=0,alpha=1){
 }
 function drawEnemyLightWarning(c,g){
  const e=g.enemy;if(!e||e.warningTimer<=0)return;
- const elapsed=e.warningElapsed||0,phase=Math.floor(g.frame/3),flicker=(phase%17<2)||(phase%29===0)||(elapsed>6&&phase%11<2);
+ const elapsed=e.warningElapsed||0,phase=Math.floor(g.frame/3),flicker=(e.warningKind==='haunt'&&phase%4<2)||(phase%17<2)||(phase%29===0)||(elapsed>6&&phase%11<2);
  // A brief, low-resolution electrical flicker in the room's ceiling lights.
- c.fillStyle='#09070c';c.globalAlpha=flicker?.11:.055;c.fillRect(0,0,640,360);c.globalAlpha=1;
+ c.fillStyle='#09070c';c.globalAlpha=flicker?(e.warningKind==='haunt'?.6:.11):.055;c.fillRect(0,0,640,360);c.globalAlpha=1;
  const lamps=g.map==='second'?[{x:13*16+8,y:3*16+4},{x:24*16+8,y:3*16+4},{x:35*16+8,y:3*16+4}]:[{x:14*16+8,y:7*16+4},{x:26*16+8,y:7*16+4}];
  for(const q of lamps){if(!flicker){c.fillStyle='#d7b87912';c.fillRect(q.x-18,q.y+2,36,58);c.fillStyle='#e8d6a2';c.fillRect(q.x-5,q.y-2,10,2);}else{c.fillStyle=phase%2?'#e8d6a2':'#c34a54';c.fillRect(q.x-5,q.y-2,10,2);c.fillStyle='#f2d8a0';c.fillRect(q.x-2,q.y-1,4,1);}}
  if(e.warningTimer<2.5&&phase%9<3){drawRedMaskActor(c,e,Math.floor(g.frame/7)%4,.22);}
@@ -465,22 +496,21 @@ function playIntro(){
 }
 
 function startGame(g){state.keys={};state.game=structuredClone(g);state.lastSend=0;state.game.cinematicActive=true;unlockGameAudio();audioMusicMode('normal');show('gameScreen');$('eventLog').innerHTML='게임이 시작되었다.';$('gameBlackout').classList.add('hidden');$('threatNotice').classList.add('hidden');drawGame();playIntro();}
-function applySnapshot(g){if(!state.host&&state.game){state.game=g;drawGame();}}
+function applySnapshot(g){const o=state.game;if(state.host||!o)return;
+ aim.p={};for(const p of g.players)aim.p[p.id]={x:p.x,y:p.y};aim.e={x:g.enemy.x,y:g.enemy.y};
+ if(g.map===o.map){for(const p of g.players){const q=o.players.find(q=>q.id===p.id);if(q){p.x=q.x;p.y=q.y;if(p.id===state.myId){p.dir=q.dir;p.walking=q.walking;}}}if(o.enemy.active&&g.enemy.active){g.enemy.x=o.enemy.x;g.enemy.y=o.enemy.y;}}
+ g.cinematicActive=o.cinematicActive;g.dialogueActive=o.dialogueActive;g.frame=o.frame;state.game=g;}
 function moveToMap(map,x,y){const g=state.game;g.map=map;g.checkpoint=map;g.enemy.active=false;g.enemy.warningTimer=0;g.enemy.warningElapsed=0;g.enemy.grace=0;g.enemy.state='idle';g.enemy.path=[];g.enemy.target=null;g.players.forEach((p,i)=>{p.x=x+i*12;p.y=y;p.hidden=false;});audioDoor();if(state.host){const title=map==='second'?'2층 · 남겨진 연습실':map==='basement'?'지하 · 닫힌 기록보관실':'3층 · 마지막 공연';const body=map==='second'?'문을 닫자 먼지 쌓인 악보와 아이들 그림이 눈에 들어온다. 이 층에는 누군가 오래 머물렀던 흔적이 남아 있다.':map==='basement'?'축축한 공기 사이로 오래된 종이 냄새가 난다. 벽과 선반에 남은 기록들이 서로 다른 이야기를 하고 있다.':'무대 위 조명은 꺼져 있지만 객석에는 누군가 앉아 있었던 흔적이 남아 있다. 마지막 기록을 찾아보자.';broadcastStory(title,body,'◈');}drawGame();}
-function activeObjects(){return objectSets[state.game.map]||[];}
+function activeObjects(){return (objectSets[state.game.map]||[]).filter(o=>!(o.piece&&state.game.flags[o.id]));}
 function nearestObject(p){let best=null,dist=50;for(const o of activeObjects()){const d=Math.hypot(o.x-p.x,o.y-p.y);if(d<dist){dist=d;best=o;}}return best;}
 function log(t){const a=state.game.logs;a.unshift(t);state.game.logs=a.slice(0,6);$('eventLog').innerHTML=a.map(x=>'• '+escapeHtml(x)).join('<br>');}
-function objective(){const g=state.game,f=g.flags,has=n=>g.inventory.includes(n);let t='';
-if(g.map==='lobby'){if(!f.caretaker)t='1층 · 입구 주변의 사람과 기록을 살펴보세요.';else if(!has('접수 기록'))t='1층 · 정전 직전 직원들이 남긴 흔적을 찾아보세요.';else if(!f.fuse)t='1층 · 접수 기록과 관리실 장치의 흔적을 대조해 보세요.';else t='1층 · 전력이 돌아왔습니다. 잠금이 풀린 곳을 확인해 보세요.';}
-else if(g.map==='second'){if(!has('서아의 그림'))t='2층 · 음악실에 남겨진 아이의 흔적을 찾아보세요.';else if(!f.piano)t='2층 · 그림과 악보에 남은 음표를 비교해 보세요.';else if(!f.tape2)t='2층 · 기록실에 보관된 오래된 녹음에 주목하세요.';else t='2층 · 녹음에 등장한 장소와 연결된 아래층을 살펴보세요.';}
-else if(g.map==='basement'){if(!has('직원 명단'))t='지하 · 사고 당일 근무 기록을 찾아보세요.';else if(!['전력 모듈 A','전력 모듈 B','전력 모듈 C'].every(has))t='지하 · 떨어져 나온 전력 부품과 도면을 함께 살펴보세요.';else if(!f.generator)t='지하 · 도면의 연결 표시를 참고해 발전기를 복구하세요.';else if(!f.tape3)t='지하 · 전원이 돌아온 뒤 확인할 수 있는 기록이 있습니다.';else t='지하 · 마지막 기록이 가리키는 위층으로 향하세요.';}
-else{if(!f.stage)t='3층 · 공연 당일 무대와 객석에 남은 흔적을 조사하세요.';else t='3층 · 이제 건물 밖으로 나갈 방법을 찾아보세요.';}
-$('objectiveText').textContent=t;}
-function guideInfo(){const g=state.game,f=g.flags,has=n=>g.inventory.includes(n);if(g.map==='lobby'){if(!f.caretaker)return{step:'1층 · 접수 구역',title:'남아 있는 사람과 흔적',body:'주변에 있는 사람과 물건을 직접 조사해 보세요. 서로 다른 기록이 무엇을 숨기고 있는지 알아내야 합니다.',route:'조사: E 키 / 모바일 조사 버튼 · 인물 N · 기록 R'};if(!has('접수 기록'))return{step:'1층 · 오래된 기록',title:'정전 직전의 흔적',body:'관리인은 기억이 온전하지 않습니다. 접수 구역 주변에 남겨진 근무 기록과 쪽지를 직접 찾아보세요.',route:'찾은 자료는 소지품에 남습니다. 문서의 문장을 서로 비교해 보세요.'};if(!f.fuse)return{step:'1층 · 관리실',title:'기록과 장치를 대조하기',body:'관리실의 전력 패널을 살펴보세요. 종이에 적힌 표현과 패널의 스위치 배치를 연결해 순서를 유추할 수 있습니다.',route:'정답은 안내하지 않습니다. 단서를 확인하고 직접 입력하세요.'};return{step:'1층 · 계단 구역',title:'열린 통로 찾기',body:'전력이 돌아온 뒤 건물 안의 잠금 장치가 달라졌습니다. 계단 문 가까이에서 조사해 보세요.',route:'문 앞에서 E 키 / 조사 버튼'};}
+function hallGoal(g){const f=g.flags,has=n=>g.inventory.includes(n);if(f.stage)return '비상문으로 탈출하세요.';if(!f.seat)return has('객석 배치표')&&has('무대 뒤 음성 메모')?'서아의 좌석 번호를 추리해 잠긴 보관함을 여세요.':'무대 주변에서 서아의 좌석에 관한 기록을 찾으세요.';if(!f.console)return has('조명 큐 메모')?'음향 조정 장치에서 조명 순서를 맞추세요.':'조명 순서를 적은 기록을 찾으세요.';return '무대에서 마지막 녹음을 재생하세요.';}
+function objective(){$('objectiveText').textContent=missionText(state.game);}
+function guideInfo(){const g=state.game,f=g.flags,has=n=>g.inventory.includes(n);if(g.map==='auditorium')return{step:'3층 · 대강당',title:'마지막 공연의 흔적',body:hallGoal(g)+' 불이 깜박이면 사물함에 숨거나 멀리 피하세요.',route:'조사: E · 숨기: Q'};if(g.map==='lobby'){if(!f.caretaker)return{step:'1층 · 접수 구역',title:'남아 있는 사람과 흔적',body:'주변에 있는 사람과 물건을 직접 조사해 보세요. 서로 다른 기록이 무엇을 숨기고 있는지 알아내야 합니다.',route:'조사: E 키 / 모바일 조사 버튼 · 인물 N · 기록 R'};if(!has('접수 기록'))return{step:'1층 · 오래된 기록',title:'정전 직전의 흔적',body:'관리인은 기억이 온전하지 않습니다. 접수 구역 주변에 남겨진 근무 기록과 쪽지를 직접 찾아보세요.',route:'찾은 자료는 소지품에 남습니다. 문서의 문장을 서로 비교해 보세요.'};if(!f.fuse)return{step:'1층 · 관리실',title:'기록과 장치를 대조하기',body:'관리실의 전력 패널을 살펴보세요. 종이에 적힌 표현과 패널의 스위치 배치를 연결해 순서를 유추할 수 있습니다.',route:'정답은 안내하지 않습니다. 단서를 확인하고 직접 입력하세요.'};return{step:'1층 · 계단 구역',title:'열린 통로 찾기',body:'전력이 돌아온 뒤 건물 안의 잠금 장치가 달라졌습니다. 계단 문 가까이에서 조사해 보세요.',route:'문 앞에서 E 키 / 조사 버튼'};}
 if(g.map==='second'){if(!has('서아의 그림'))return{step:'2층 · 음악실',title:'아이의 그림과 악보',body:'음악실에는 아이가 남긴 그림과 연습 흔적이 있습니다. 같은 기호가 반복되는지 자세히 살펴보세요.',route:'낡은 종이와 악기는 서로 연결되어 있을 수 있습니다.'};if(!f.piano)return{step:'2층 · 음악실',title:'피아노의 잠금 장치',body:'피아노 건반은 아무렇게나 눌러서는 반응하지 않습니다. 근처에 남은 악보 조각을 먼저 읽어보세요.',route:'단서에 표시된 음의 순서를 직접 맞춰보세요.'};if(!f.tape2)return{step:'2층 · 기록실',title:'보관함에 남은 녹음',body:'기록실 안쪽에서 오래된 녹음 매체를 찾아보세요. 잠금이 풀린 보관함 주변을 확인하세요.',route:'테이프에는 사건 당일의 목소리가 남아 있습니다.'};return{step:'2층 · 이동',title:'아래층으로 이어지는 흔적',body:'녹음 속 장소와 기록실 자료를 비교해 다음 단서를 찾아보세요.',route:'계단 문 표시는 미니맵에서 확인할 수 있습니다.'};}
 if(g.map==='basement'){if(!has('직원 명단'))return{step:'지하 · 보관 구역',title:'사고 당일의 근무 기록',body:'선반과 작업대 주변에 흩어진 문서를 살펴보세요. 명단에 남은 이름과 필체를 확인하세요.',route:'기록 R · 전력 모듈 M'};if(!['전력 모듈 A','전력 모듈 B','전력 모듈 C'].every(has))return{step:'지하 · 설비 구역',title:'분리된 전력 부품',body:'발전기 주변의 선반과 상자를 조사하세요. 부품에 새겨진 표시를 도면과 비교해 보세요.',route:'미니맵의 M 표시는 전력 모듈 위치입니다.'};if(!f.generator)return{step:'지하 · 발전기',title:'연결 순서 추리하기',body:'발전기 옆 도면의 선이 가리키는 방향을 따라가 보세요. 수집한 부품의 표시와 맞춰야 합니다.',route:'세 개의 장치를 순서대로 작동시키세요.'};if(!f.tape3)return{step:'지하 · 보관실 안쪽',title:'전원 복구 후 드러난 기록',body:'발전기 소리가 멈추면 보관실 안쪽의 잠금이 풀립니다. 선반과 녹음기를 다시 살펴보세요.',route:'다음 기록은 사건의 전말을 조금 더 보여줄 것입니다.'};return{step:'지하 · 계단',title:'위층으로 이어지는 통로',body:'마지막 녹음이 가리키는 장소를 찾아 이동하세요.',route:'계단 문은 미니맵에서 D로 표시됩니다.'};}
 if(!f.stage)return{step:'3층 · 대강당',title:'공연 당일의 흔적',body:'무대뿐 아니라 객석과 무대 뒤편도 조사해 보세요. 남겨진 기록들이 서로 맞지 않는 부분을 찾아보세요.',route:'무대 장치와 공연 순서지를 함께 확인하세요.'};return{step:'3층 · 마지막 문',title:'건물 밖으로',body:'모든 생존자가 비상문 주변에 모였는지 확인한 뒤 문을 조사하세요.',route:'협동 중에는 팀원이 함께 이동해야 합니다.'};}
-function updateGuide(){const q=guideInfo();$('guideKicker').textContent=q.step;$('guideTitle').textContent=q.title;$('guideBody').textContent=q.body;$('guideRoute').textContent=q.route;}
+function updateGuide(){const g=state.game,q={step:mapNames[g.map],title:missionText(g),body:'단서를 조사하면 다음 미션의 실마리가 됩니다.',route:'조사: E · 숨기: Q'};$('guideKicker').textContent=q.step;$('guideTitle').textContent=q.title;$('guideBody').textContent=q.body;$('guideRoute').textContent=q.route;}
 
 // Native pixel-art renderer: all scenery is drawn on the same integer pixel grid.
 function pixelTile(c,m,tx,ty,mapId=state.game?.map||'lobby'){const X=tx*16,Y=ty*16;const r=(a,b,w,h,col)=>{c.fillStyle=col;c.fillRect(X+a,Y+b,w,h)};const n=(tx*73+ty*37+tx*ty*11)%97;
@@ -537,7 +567,7 @@ if(o.type==='spotlight'){r(-12,-15,24,11,'#222129');r(-10,-13,20,7,'#786e62');r(
 function drawEnvironment(c,mapId){
  const m=buildMap(mapId);
  for(let y=0;y<H;y++)for(let tx=0;tx<W;tx++)pixelTile(c,m,tx,y,mapId);
- const visuals=[...(decorSets[mapId]||[]).map(o=>({...o,isDecor:true})),...(objectSets[mapId]||[])].sort((a,b)=>((a.surface?1:0)-(b.surface?1:0))||(a.y-b.y));
+ const visuals=[...(decorSets[mapId]||[]).map(o=>({...o,isDecor:true})),...(objectSets[mapId]||[]).filter(o=>!(o.piece&&state.game?.flags[o.id]))].sort((a,b)=>((a.surface?1:0)-(b.surface?1:0))||(a.y-b.y));
  for(const o of visuals){if(o.isDecor)pixelDecor(c,o);else pixelObject(c,o);}
 }
 function drawPixelActor(c,p,frame=0){const X=Math.round(p.x),Y=Math.round(p.y);c.fillStyle='#09090d';c.fillRect(X-5,Y+7,10,2);c.fillStyle='#17141a';c.fillRect(X-7,Y+9,14,1);c.save();c.translate(X-12,Y-26);c.scale(.75,.75);sprite(c,p.avatar||{},p.dir||'down',frame);c.restore();}
@@ -554,11 +584,11 @@ function finePixels(c){
 }
 const envCache=document.createElement('canvas');let envKey='';
 function drawEnvCached(x,g){const key=[g.map,g.inventory.length,JSON.stringify(g.flags),g.frame>>9].join('|');if(key!==envKey){envKey=key;const e=envCache.getContext('2d');finePixels(e);drawEnvironment(e,g.map);}x.drawImage(envCache,0,0,640,360);}
-function drawGame(){const g=state.game;if(!g)return;const c=$('gameCanvas'),x=c.getContext('2d');finePixels(x);x.clearRect(0,0,640,360);drawEnvCached(x,g);drawLockers(x,g);drawEnemyLightWarning(x,g);
+function drawGame(lite){const g=state.game;if(!g)return;const c=$('gameCanvas'),x=c.getContext('2d');finePixels(x);x.clearRect(0,0,640,360);drawEnvCached(x,g);drawLockers(x,g);drawEnemyLightWarning(x,g);
 const meForTarget=g.players.find(p=>p.id===myPlayerId())||g.players[0];if(meForTarget){const target=nearestObject(meForTarget);if(target)drawTargetMarker(x,target);}
 const actors=g.players.filter(p=>!p.hidden).map(p=>({kind:'player',item:p,y:p.y}));if(g.enemy.active)actors.push({kind:'enemy',item:g.enemy,y:g.enemy.y});actors.sort((a,b)=>a.y-b.y);for(const a of actors){if(a.kind==='enemy')drawRedMaskActor(x,a.item,Math.floor(g.frame/8)%4,1);else drawPlayer(x,a.item,a.item.id===myPlayerId());}
 const me=g.players.find(p=>p.id===myPlayerId())||g.players[0];if(me){const rad=g.enemy.active?105:170;const grd=x.createRadialGradient(me.x,me.y,22,me.x,me.y,rad);grd.addColorStop(0,'#0000');grd.addColorStop(.65,'#0005');grd.addColorStop(1,'#000d');x.fillStyle=grd;x.fillRect(0,0,640,360);}
-x.strokeStyle='#61545b';x.lineWidth=2;x.strokeRect(1,1,638,358);$('floorTag').textContent=mapNames[g.map];$('mapFloor').textContent=g.map.toUpperCase();const self=g.players.find(p=>p.id===myPlayerId());if(self){$('playerHud').textContent=self.name;$('heartHud').textContent='♥ '.repeat(self.lives)+'♡ '.repeat(3-self.lives);}$('teamHud').textContent=state.solo?'1인 플레이':`${g.players.length}명 협동`;objective();const near=self?nearestObject(self):null;$('actionHint').textContent=near?`E 키 / 조사 버튼 : ${near.label} 조사`:'목표 사물에 가까이 다가가면 E 키 또는 조사 버튼이 표시됩니다.';updateGuide();renderThreatNotice(g);$('inventoryText').innerHTML=g.inventory.length?g.inventory.map(i=>'• '+escapeHtml(i)).join('<br>'):'비어 있음';drawMiniMap();}
+x.strokeStyle='#61545b';x.lineWidth=2;x.strokeRect(1,1,638,358);if(lite)return;$('floorTag').textContent=mapNames[g.map];$('mapFloor').textContent=g.map.toUpperCase();const self=g.players.find(p=>p.id===myPlayerId());if(self){$('playerHud').textContent=self.name;$('heartHud').textContent='♥ '.repeat(self.lives)+'♡ '.repeat(3-self.lives);}$('teamHud').textContent=state.solo?'1인 플레이':`${g.players.length}명 협동`;objective();const near=self?nearestObject(self):null;$('actionHint').textContent=near?`E 키 / 조사 버튼 : ${near.label} 조사`:'목표 사물에 가까이 다가가면 E 키 또는 조사 버튼이 표시됩니다.';updateGuide();renderThreatNotice(g);$('inventoryText').innerHTML=g.inventory.length?g.inventory.map(i=>'• '+escapeHtml(i)).join('<br>'):'비어 있음';drawMiniMap();}
 function drawPlayer(x,p,isMe){const X=Math.round(p.x),Y=Math.round(p.y);x.fillStyle='#09090d';x.fillRect(X-5,Y+7,10,2);x.fillStyle='#17141a';x.fillRect(X-7,Y+9,14,1);x.save();x.translate(X-12,Y-26);x.scale(.75,.75);const moving=p.walking||false;const frame=moving?Math.floor((state.game?.frame||0)/7)%4:0;sprite(x,p.avatar||{},p.dir||'down',frame);x.restore();if(isMe){x.fillStyle='#f4d38d';x.fillRect(X-2,Y-30,4,2);}}
 function myPlayerId(){return state.host?'host':state.myId;}
 function drawMiniMap(){const c=$('miniMap'),x=c.getContext('2d');x.imageSmoothingEnabled=false;const sx=c.width/640,sy=c.height/352;x.fillStyle='#0c0b10';x.fillRect(0,0,c.width,c.height);const m=buildMap(state.game.map);for(let y=0;y<H;y++)for(let t=0;t<W;t++)if(m[y][t]){x.fillStyle='#51464a';x.fillRect(Math.round(t*16*sx),Math.round(y*16*sy),Math.ceil(16*sx),Math.ceil(16*sy));}
@@ -688,7 +718,7 @@ function unlockGameAudio(){if(state.settings.sound){audioInit();if(state.game&&!
 window.addEventListener('pointerdown',unlockGameAudio,{passive:true});window.addEventListener('keydown',unlockGameAudio,{passive:true});
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hidden'),2100);}
 function toggleLocker(p){
- const say=t=>{if(p.id===myPlayerId())toast(t);};
+ const say=t=>sayTo(p.id,t);
  if(p.lives<=0)return false;
  if(p.hidden){p.hidden=false;p.locker=null;say('사물함에서 나왔다.');return true;}
  const near=q=>Math.hypot(q.x-p.x,q.y-p.y),o=activeObjects().filter(q=>q.type==='locker'&&near(q)<48).sort((a,b)=>near(a)-near(b))[0];
@@ -712,28 +742,35 @@ function drawLockers(c,g){
   if(who&&!open){r(9,9,2,1,'#fff');r(17,9,2,1,'#fff');c.font='7px sans-serif';c.textAlign='center';c.fillStyle='#ffe9a8';c.fillText(who.name,o.x,Y-2);}
  }
 }
-function handleInteract(id){const g=state.game,p=g.players.find(p=>p.id===id);if(!p)return;const o=nearestObject(p);if(!o){if(id===myPlayerId())toast('조사할 물체가 가까이 없습니다.');return;}
+function handleInteract(id){const g=state.game,p=g.players.find(p=>p.id===id);if(!p)return;const o=nearestObject(p);if(!o){if(id===myPlayerId())sayTo(id,'조사할 물체가 가까이 없습니다.');return;}
 if(p.hidden||o.type==='locker'){toggleLocker(p);if(state.host){broadcastSnapshot();drawGame();}return;}
+if(missionInteract(id,o))return;
 switch(o.id){
 case'caretaker':if(!g.flags.caretaker){g.flags.caretaker=true;showDialogue('최정수','아직도 이곳을 찾아오는 사람이 있군. 기록물 정리 작업이라면 오래된 서류부터 살펴보는 게 좋겠어. 나도 그날의 일을 전부 기억하지는 못해.','최정수');log('관리인 최정수에게 오래된 정전 이야기를 들었다.');}else showDialogue('최정수','기억이 자꾸 끊기는군. 기록과 현장을 함께 살펴보면 내가 놓친 것도 찾을 수 있을 거야.','최정수');break;
-case'desk':if(!g.inventory.includes('접수 기록')){g.inventory.push('접수 기록');g.records++;showDialogue('정전 점검 기록','[12/17 정전 점검표] 19:40 전원 차단. 담당 최정수. 여백의 메모: “가운데 손잡이를 먼저 내리고, 가장 왼쪽을 확인한 뒤, 오른쪽을 마지막으로.”','기록');log('정전 점검 기록을 발견했다.');}else toast('점검 기록은 이미 확인했다. 전력 패널로 가자.');break;
-case'fuse':if(!g.flags.caretaker){toast('이곳에 남아 있는 사람과 먼저 이야기해 보세요.');break;}if(!g.inventory.includes('접수 기록')){toast('패널 옆에 남은 기록이 있는지 먼저 살펴보세요.');break;}if(!g.flags.fuse)showPuzzle('비상 전력 복구','점검표의 표현을 떠올려 세 개의 스위치를 올바른 순서로 작동시키세요.','fuse');else toast('비상 전력이 복구되어 있다.');break;
-case'stair':if(!g.flags.fuse){toast('아직 계단이 잠겨 있습니다. 오른쪽 위 전력 패널을 먼저 복구하세요.');break;}moveToMap('second',10*16,13*16);break;
+case'desk':if(!g.inventory.includes('접수 기록')){g.inventory.push('접수 기록');g.records++;showDialogue('정전 점검 기록','[12/17 정전 점검표] 19:40 전원 차단. 담당 최정수. 여백의 메모: “가운데 손잡이를 먼저 내리고, 가장 왼쪽을 확인한 뒤, 오른쪽을 마지막으로.”','기록');log('정전 점검 기록을 발견했다.');}else sayTo(id,'점검 기록은 이미 확인했다. 전력 패널로 가자.');break;
+case'fuse':if(!g.flags.caretaker){sayTo(id,'이곳에 남아 있는 사람과 먼저 이야기해 보세요.');break;}if(!g.inventory.includes('접수 기록')){sayTo(id,'패널 옆에 남은 기록이 있는지 먼저 살펴보세요.');break;}if(!g.flags.fuse)puzzleFor(id,'비상 전력 복구','점검표의 표현을 떠올려 세 개의 스위치를 올바른 순서로 작동시키세요.','fuse');else sayTo(id,'비상 전력이 복구되어 있다.');break;
+case'stair':if(!g.flags.fuse){sayTo(id,'아직 계단이 잠겨 있습니다. 오른쪽 위 전력 패널을 먼저 복구하세요.');break;}moveToMap('second',10*16,13*16);break;
 case'minji':showDialogue('박민지','여기 있는 기록들이 날짜별로 정리되어 있지 않아요. 같은 사건인데 내용이 다르게 남아 있고, 일부는 찢겨 나갔어요. 저쪽 보관함은 아직 확인하지 못했어요.','박민지');log('박민지에게 서로 다른 기록이 있다는 이야기를 들었다.');break;
 case'drawing':if(!g.inventory.includes('서아의 그림')){g.inventory.push('서아의 그림');g.records++;showDialogue('기록','선생님과 아이가 손을 잡은 그림. “선생님이 가면을 쓰면 안 무서워요. 우리 노래 순서, 잊지 않을게요.” — 서아, 9살','🖼');log('서아의 그림을 발견했다.');}break;
-case'piano':if(!g.inventory.includes('서아의 그림')||!g.inventory.includes('악보 조각')){toast('음악실의 그림과 악보 조각을 먼저 살펴보세요.');break;}if(!g.flags.piano)showPuzzle('오래된 피아노','그림 뒤에 적힌 음표 순서를 입력하세요.','piano');else toast('피아노에서 짧은 멜로디가 반복된다.');break;
-case'tape2':if(!g.flags.piano){toast('피아노에서 단서를 먼저 찾아야 한다.');break;}if(!g.flags.tape2){g.flags.tape2=true;g.inventory.push('녹음테이프 2번');g.records++;queueEnemyWarning(g,'second');playTapeStatic();showDialogue('녹음기','“선생님은 그날 붉은 가면을 쓰고 무대에 올라갔어요. 아이들은 웃었지만 객석 한쪽 자리가 비어 있었어요. 조명이 꺼진 뒤 선생님이 그쪽으로 달려갔어요.”','최정수');broadcastStory('끊긴 녹음','짧은 잡음 뒤에 누군가 아이의 이름을 부르는 소리가 남아 있다. 그 이름은 서아였다.','최정수');log('기록실의 불빛이 흔들리고, 복도 끝에서 발소리가 들려온다.');}break;
-case'down':if(!g.flags.tape2){toast('기록실의 녹음테이프를 먼저 찾아야 한다.');break;}moveToMap('basement',5*16,13*16);break;
+case'piano':if(!g.inventory.includes('서아의 그림')||!g.inventory.includes('악보 조각')){sayTo(id,'서아의 그림을 보고, 흩어진 악보 3장을 모두 모으세요.');break;}if(!g.flags.piano)puzzleFor(id,'오래된 피아노','이어 붙인 악보의 음 순서를 입력하세요.','piano');else sayTo(id,'피아노에서 짧은 멜로디가 반복된다.');break;
+case'tape2':if(!g.flags.piano){sayTo(id,'피아노에서 단서를 먼저 찾아야 한다.');break;}if(!g.flags.tape2){g.flags.tape2=true;g.inventory.push('녹음테이프 2번');g.records++;queueEnemyWarning(g,'second');playTapeStatic();showDialogue('녹음기','“선생님은 그날 붉은 가면을 쓰고 무대에 올라갔어요. 아이들은 웃었지만 객석 한쪽 자리가 비어 있었어요. 조명이 꺼진 뒤 선생님이 그쪽으로 달려갔어요.”','최정수');broadcastStory('끊긴 녹음','짧은 잡음 뒤에 누군가 아이의 이름을 부르는 소리가 남아 있다. 그 이름은 서아였다.','최정수');log('기록실의 불빛이 흔들리고, 복도 끝에서 발소리가 들려온다.');}break;
+case'down':if(!g.flags.tape2){sayTo(id,'기록실의 녹음테이프를 먼저 찾아야 한다.');break;}moveToMap('basement',5*16,13*16);break;
 case'archive':if(!g.inventory.includes('직원 명단')){g.inventory.push('직원 명단');g.records++;showDialogue('사고 기록','[19:52 직원 확인] 미귀가: 한연화. 다른 필체: “한 명이 없다며 다시 들어감.”','최정수');log('실종자 한연화의 기록을 발견했다.');}break;
 case'moduleA':case'moduleB':case'moduleC':if(!g.inventory.includes(o.name)){g.inventory.push(o.name);showDialogue('발견','발전기에 사용할 수 있는 전력 모듈을 찾았다.','🔋');log(o.name+'을(를) 획득했다.');}break;
-case'generator':if(!g.flags.tape2){toast('아직 지하 기록을 조사할 수 없습니다.');break;}if(!g.inventory.includes('수리 담당자 일지')){toast('작업대의 수리 일지를 먼저 살펴보세요.');break;}if(!['전력 모듈 A','전력 모듈 B','전력 모듈 C'].every(v=>g.inventory.includes(v))){toast('발전기와 연결할 부품이 아직 모두 모이지 않았습니다.');break;}if(!g.inventory.includes('발전기 연결 도면')){toast('주변 작업대와 바닥에 떨어진 연결 도면을 찾아보세요.');break;}if(!g.flags.generator)showPuzzle('비상 발전기','수집한 모듈과 연결 도면의 화살표를 대조해 세 장치를 순서대로 작동시키세요.','generator');else toast('발전기가 정상 작동 중이다.');break;
-case'tape3':if(!g.flags.generator){toast('발전기를 먼저 복구해야 한다.');break;}if(!g.flags.tape3){g.flags.tape3=true;g.inventory.push('마지막 카세트');g.records++;broadcastStory('마지막 카세트','“문이 닫히기 직전, 선생님은 아이들을 밖으로 내보냈어요. 그런데 안쪽에서 한 아이의 목소리가 들렸고… 선생님은 다시 안으로 들어갔어요.” 녹음은 여기서 끝난다.','최정수');log('마지막 카세트를 발견했다.');}break;
-case'up':if(!g.flags.tape3){toast('마지막 카세트를 찾아야 한다.');break;}moveToMap('auditorium',7*16,16*16);break;
-case'stage':if(!g.flags.tape3){toast('마지막 녹음이 필요하다.');break;}if(!g.flags.stage){g.flags.stage=true;queueEnemyWarning(g,'stage');broadcastStory('마지막 녹음','“그날 선생님은 저를 찾으러 다시 들어왔어요. 저는 17번 좌석 아래에 있었어요. 선생님은 저를 찾아냈고, 제 손을 잡아 주셨어요. 그런데 선생님은 다시 무대 쪽으로 돌아가셨어요.”', '최정수');log('마지막 녹음을 재생했다.');}else toast('녹음기의 마지막 음성이 반복된다.');break;
-case'exitfinal':if(!g.flags.stage){toast('무대의 마지막 녹음을 재생해야 한다.');break;}const survivors=g.players.filter(p=>p.lives>0);if(survivors.some(p=>Math.hypot(p.x-o.x,p.y-o.y)>76)){toast('탈출하려면 생존한 팀원 모두 비상문 근처로 모여야 한다.');break;}finishGame();break;
-default:if(o.type==='clue'){if(o.easter){if(!g.easterEggs.includes(o.item)){g.easterEggs.push(o.item);g.inventory.push(o.item);showDialogue('숨겨진 흔적',o.text||'오래된 흔적이다.','최정수');log('이스터에그 발견: '+o.name);}else toast('이미 확인한 흔적이다.');}else if(o.item&&!g.inventory.includes(o.item)){g.inventory.push(o.item);showDialogue(o.name,o.text||'오래된 기록이다.','최정수');log(o.name+'을(를) 발견했다.');}else if(o.text)showDialogue(o.name,o.text,'최정수');else toast('이미 확인한 기록이다.');}}
+case'generator':if(!g.flags.tape2){sayTo(id,'아직 지하 기록을 조사할 수 없습니다.');break;}if(!g.inventory.includes('수리 담당자 일지')){sayTo(id,'작업대의 수리 일지를 먼저 살펴보세요.');break;}if(!['전력 모듈 A','전력 모듈 B','전력 모듈 C'].every(v=>g.inventory.includes(v))){sayTo(id,'발전기와 연결할 부품이 아직 모두 모이지 않았습니다.');break;}if(!g.inventory.includes('발전기 연결 도면')){sayTo(id,'주변 작업대와 바닥에 떨어진 연결 도면을 찾아보세요.');break;}if(!g.flags.generator)puzzleFor(id,'비상 발전기','수집한 모듈과 연결 도면의 화살표를 대조해 세 장치를 순서대로 작동시키세요.','generator');else sayTo(id,'발전기가 정상 작동 중이다.');break;
+case'tape3':if(!g.flags.generator){sayTo(id,'발전기를 먼저 복구해야 한다.');break;}if(!g.flags.tape3){g.flags.tape3=true;g.inventory.push('마지막 카세트');g.records++;broadcastStory('마지막 카세트','“문이 닫히기 직전, 선생님은 아이들을 밖으로 내보냈어요. 그런데 안쪽에서 한 아이의 목소리가 들렸고… 선생님은 다시 안으로 들어갔어요.” 녹음은 여기서 끝난다.','최정수');log('마지막 카세트를 발견했다.');}break;
+case'up':if(!g.flags.tape3){sayTo(id,'마지막 카세트를 찾아야 한다.');break;}moveToMap('auditorium',7*16,16*16);break;
+case'seatbox':if(g.flags.seat){sayTo(id,'보관함은 비어 있다.');break;}if(!g.inventory.includes('객석 배치표')||!g.inventory.includes('무대 뒤 음성 메모')){sayTo(id,'두 자리 번호가 필요하다. 객석 번호에 관한 기록을 더 찾아보자.');break;}puzzleFor(id,'번호 자물쇠','서아가 숨었던 좌석 번호 두 자리를 누르세요.','seat');break;
+case'console':if(g.flags.console){sayTo(id,'무대 조명이 맞춰져 있다.');break;}if(!g.flags.seat){sayTo(id,'재생 헤드가 빠져 있다. 잠긴 보관함을 먼저 확인하자.');break;}if(!g.inventory.includes('조명 큐 메모')){sayTo(id,'조명 순서를 적은 기록이 필요하다.');break;}puzzleFor(id,'무대 조명','마지막 곡의 조명을 순서대로 켜세요.','console');break;
+case'stage':if(!g.flags.tape3){sayTo(id,'마지막 녹음이 필요하다.');break;}if(!g.flags.console){sayTo(id,'녹음기가 돌지 않는다. 음향 조정 장치부터 살려야 한다.');break;}if(!g.flags.stage){g.flags.stage=true;queueEnemyWarning(g,'stage');broadcastStory('마지막 녹음','“그날 선생님은 저를 찾으러 다시 들어왔어요. 저는 17번 좌석 아래에 있었어요. 선생님은 저를 찾아냈고, 제 손을 잡아 주셨어요. 그런데 선생님은 다시 무대 쪽으로 돌아가셨어요.”', '최정수');log('마지막 녹음을 재생했다.');}else sayTo(id,'녹음기의 마지막 음성이 반복된다.');break;
+case'exitfinal':if(!g.flags.stage){sayTo(id,'무대의 마지막 녹음을 재생해야 한다.');break;}const survivors=g.players.filter(p=>p.lives>0);if(survivors.some(p=>Math.hypot(p.x-o.x,p.y-o.y)>76)){sayTo(id,'탈출하려면 생존한 팀원 모두 비상문 근처로 모여야 한다.');break;}finishGame();break;
+default:if(o.type==='clue'){if(o.easter){if(!g.easterEggs.includes(o.item)){g.easterEggs.push(o.item);g.inventory.push(o.item);showDialogue('숨겨진 흔적',o.text||'오래된 흔적이다.','최정수');log('이스터에그 발견: '+o.name);}else sayTo(id,'이미 확인한 흔적이다.');}else if(o.item&&!g.inventory.includes(o.item)){g.inventory.push(o.item);showDialogue(o.name,o.text||'오래된 기록이다.','최정수');log(o.name+'을(를) 발견했다.');}else if(o.text)showDialogue(o.name,o.text,'최정수');else sayTo(id,'이미 확인한 기록이다.');}}
 if(state.host){broadcastSnapshot();drawGame();}}
-function showPuzzle(title,desc,type){const modal=$('gameModal');modal.classList.remove('hidden');$('modalTitle').textContent=title;$('modalText').innerHTML=`<p>${desc}</p><div id="puzzleArea" style="display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap"></div><div id="puzzleMsg" class="tiny"></div>`;$('modalClose').textContent='취소';$('modalAction').classList.add('hidden');$('modalClose').onclick=()=>modal.classList.add('hidden');const area=$('puzzleArea');const seq=type==='piano'?[1,3,2,4]:type==='fuse'?[2,1,3]:[3,1,2];let chosen=[];const total=seq.length;for(let i=1;i<=(type==='piano'?4:3);i++){const b=document.createElement('button');b.textContent=type==='piano'?['도','레','미','솔'][i-1]:`스위치 ${i}`;b.className='ghost small';b.onclick=()=>{chosen.push(i);b.style.borderColor='#da8a91';if(chosen.length===total){if(chosen.every((v,j)=>v===seq[j])){modal.classList.add('hidden');const g=state.game;if(type==='fuse'){g.flags.fuse=true;log('비상 전력을 복구했다.');broadcastStory('복구된 전력','어둠 속에서 멈춰 있던 시계가 다시 움직이기 시작한다. 복도 끝 계단 쪽에서 잠금장치가 풀리는 소리가 들렸다.','최정수');}if(type==='piano'){g.flags.piano=true;log('피아노 퍼즐을 해결했다.');showDialogue('피아노','네 음이 울리고, 음악실 안쪽에서 작은 잠금장치가 열렸다. 악보 한구석에 ‘서아’라는 이름이 적혀 있다.','최정수');}if(type==='generator'){g.flags.generator=true;log('비상 발전기를 복구했다.');showDialogue('발전기','전원이 복구되었다. 멀리 기록 보관실에서 릴레이가 움직이는 소리가 들린다.','최정수');}broadcastSnapshot();drawGame();}else{chosen=[];area.querySelectorAll('button').forEach(btn=>btn.style.borderColor='');$('puzzleMsg').textContent='순서가 맞지 않습니다. 기록을 다시 확인하세요.';beep(140,.12,'square');}}};area.appendChild(b);}}
+function sayTo(id,t){if(id===myPlayerId())toast(t);else send(state.connections.get(id),{type:'toast',text:t});}
+const pendingPuzzle={};
+function puzzleFor(id,title,desc,type){if(id===myPlayerId())showPuzzle(title,desc,type);else{pendingPuzzle[id]=type;send(state.connections.get(id),{type:'puzzle',title,desc,puzzle:type});}}
+function showPuzzle(title,desc,type){const modal=$('gameModal');modal.classList.remove('hidden');$('modalTitle').textContent=title;$('modalText').innerHTML=`<p>${desc}</p><div id="puzzleArea" style="display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap"></div><div id="puzzleMsg" class="tiny"></div>`;$('modalClose').textContent='취소';$('modalAction').classList.add('hidden');$('modalClose').onclick=()=>modal.classList.add('hidden');const area=$('puzzleArea');const seq={piano:[1,3,2,4],fuse:[2,1,3],generator:[3,1,2],seat:[1,7],console:[3,2,1]}[type]||CODES[type].seq;const labels=CODES[type]?.labels||{piano:['도','레','미','솔'],seat:['1','2','3','4','5','6','7','8','9'],console:['빨강','노랑','파랑']}[type]||['스위치 1','스위치 2','스위치 3'];let chosen=[];const total=seq.length;for(let i=1;i<=labels.length;i++){const b=document.createElement('button');b.textContent=labels[i-1];b.className='ghost small';b.onclick=()=>{chosen.push(i);b.style.borderColor='#da8a91';if(chosen.length===total){if(chosen.every((v,j)=>v===seq[j])){modal.classList.add('hidden');if(state.host)solvePuzzle(type);else send(state.hostConn,{type:'solved',puzzle:type});}else{chosen=[];area.querySelectorAll('button').forEach(btn=>btn.style.borderColor='');$('puzzleMsg').textContent='순서가 맞지 않습니다. 기록을 다시 확인하세요.';beep(140,.12,'square');}}};area.appendChild(b);}}
+function solvePuzzle(type){const g=state.game;if(!g||g.flags[type])return;if(CODES[type]){finishMission(type);}if(type==='seat'){g.flags.seat=true;g.inventory.push('재생 헤드');log('보관함에서 재생 헤드를 찾았다.');showDialogue('보관함','17번. 자물쇠가 풀리고 녹음기의 재생 헤드가 나왔다. 조정 장치에 끼울 수 있을 것 같다.','최정수');}if(type==='console'){g.flags.console=true;log('무대 조명과 녹음 장치를 살렸다.');showDialogue('음향 조정 장치','파랑, 노랑, 빨강. 무대 위 녹음기에 불이 들어왔다.','최정수');}if(type==='fuse'){g.flags.fuse=true;log('비상 전력을 복구했다.');broadcastStory('복구된 전력','어둠 속에서 멈춰 있던 시계가 다시 움직이기 시작한다. 복도 끝 계단 쪽에서 잠금장치가 풀리는 소리가 들렸다.','최정수');}if(type==='piano'){g.flags.piano=true;log('피아노 퍼즐을 해결했다.');showDialogue('피아노','네 음이 울리고, 음악실 안쪽에서 작은 잠금장치가 열렸다. 악보 한구석에 ‘서아’라는 이름이 적혀 있다.','최정수');}if(type==='generator'){g.flags.generator=true;log('비상 발전기를 복구했다.');showDialogue('발전기','전원이 복구되었다. 멀리 기록 보관실에서 릴레이가 움직이는 소리가 들린다.','최정수');}broadcastSnapshot();drawGame();}
 function blocked(m,x,y){for(const [dx,dy] of [[-6,-5],[6,-5],[-6,7],[6,7]]){const tx=Math.floor((x+dx)/16),ty=Math.floor((y+dy)/16);if(tx<0||ty<0||tx>=W||ty>=H||!m[ty][tx])return true;}return false;}
 function colliderFor(o){const x=o.x,y=o.y;const box=(l,t,r,b)=>({l:x+l,t:y+t,r:x+r,b:y+b});
 if(o.type==='npc')return box(-10,-7,10,7);
@@ -758,55 +795,101 @@ return null;}
 function blockedByObjects(mapId,x,y){const all=[...(decorSets[mapId]||[]),...(objectSets[mapId]||[])];const px1=x-5,px2=x+5,py1=y-5,py2=y+6;for(const o of all){const b=colliderFor(o);if(!b)continue;if(px2>b.l&&px1<b.r&&py2>b.t&&py1<b.b)return true;}return false;}
 function playerBlocked(m,mapId,x,y){return blocked(m,x,y)||blockedByObjects(mapId,x,y);}
 function findEnemyPath(m,fromX,fromY,toX,toY){const sx=Math.floor(fromX/16),sy=Math.floor(fromY/16),gx=Math.floor(toX/16),gy=Math.floor(toY/16);if(sx<0||sy<0||gx<0||gy<0||sx>=W||gx>=W||sy>=H||gy>=H||!m[sy][sx]||!m[gy][gx])return [];const start=sy*W+sx,goal=gy*W+gx,prev=new Int32Array(W*H);prev.fill(-2);prev[start]=-1;const q=[start];let head=0;while(head<q.length){const cur=q[head++];if(cur===goal)break;const x=cur%W,y=Math.floor(cur/W);for(const [nx,ny] of [[x+1,y],[x-1,y],[x,y+1],[x,y-1]]){if(nx<0||ny<0||nx>=W||ny>=H||!m[ny][nx])continue;const ni=ny*W+nx;if(prev[ni]!==-2)continue;prev[ni]=cur;q.push(ni);}}if(prev[goal]===-2)return [];const path=[];let cur=goal;while(cur!==start&&cur>=0){path.push([(cur%W)*16+8,Math.floor(cur/W)*16+8]);cur=prev[cur];}return path.reverse();}
+function hauntTick(g,e,m,dt){
+ if(g.map!=='auditorium'){g.haunt=null;return;}
+ const h=g.haunt||(g.haunt={wait:12+Math.random()*8,left:0});
+ if(e.warningTimer>0)return;
+ if(e.active)return;
+ if((h.wait-=dt)>0)return;
+ const alive=g.players.filter(p=>p.lives>0),open=alive.filter(p=>!p.hidden),t=(open.length?open:alive)[Math.random()*(open.length||alive.length)|0];if(!t)return;
+ for(let i=0;i<60;i++){const a=Math.random()*Math.PI*2,d=90+Math.random()*80,x=t.x+Math.cos(a)*d,y=t.y+Math.sin(a)*d;
+  if(playerBlocked(m,g.map,x,y)||alive.some(p=>Math.hypot(p.x-x,p.y-y)<80))continue;
+  Object.assign(e,{x,y,spawnX:x,spawnY:y,warningTimer:1.6,warningElapsed:0,warningKind:'haunt',state:'warning',active:false,path:[],goal:null,target:null,alert:0});
+  h.wait=18+Math.random()*17;return;}
+}
 function gameTick(dt){
  const g=state.game;if(!g||!state.host||g.finished)return;
  if(g.cinematicActive||g.dialogueActive||!$('gameModal').classList.contains('hidden'))return;
- g.frame++;const m=buildMap(g.map);
+ g.frame++;g.clock=(g.clock||0)+dt;const m=buildMap(g.map);
  for(const p of g.players){
   if(p.lives<=0)continue;
-  if(p.hidden){p.walking=false;continue;}
+  if(p.hidden){p.walking=false;useStamina(p,false,dt);continue;}
   const input=p.id==='host'?state.keys:(g.inputs[p.id]||{});let vx=0,vy=0;
   if(input.ArrowLeft||input.a)vx--;if(input.ArrowRight||input.d)vx++;
   if(input.ArrowUp||input.w)vy--;if(input.ArrowDown||input.s)vy++;
-  const len=Math.hypot(vx,vy)||1,speed=(input.Shift?150:99)*Math.min(dt,.05);
+  const len=Math.hypot(vx,vy)||1,speed=(useStamina(p,input.Shift&&(vx||vy),dt)?150:99)*Math.min(dt,.05);
   vx=vx/len*speed;vy=vy/len*speed;p.walking=!!(vx||vy);
   if(vx||vy){p.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?'right':'left'):(vy>0?'down':'up');const nx=p.x+vx,ny=p.y+vy;if(!playerBlocked(m,g.map,nx,p.y))p.x=nx;if(!playerBlocked(m,g.map,p.x,ny))p.y=ny;}
  }
  const e=g.enemy;
+ hauntTick(g,e,m,dt);
  if(e.warningTimer>0){
   e.warningTimer=Math.max(0,e.warningTimer-dt);e.warningElapsed=(e.warningElapsed||0)+dt;
-  if(e.warningTimer===0){e.active=true;e.x=e.spawnX;e.y=e.spawnY;e.state='search';e.grace=4.2;e.path=[];e.target=null;log('복도 끝에 붉은 가면을 쓴 사람이 모습을 드러냈다.');}
+  if(e.warningTimer===0){e.active=true;e.x=e.spawnX;e.y=e.spawnY;e.life=20;e.state='search';e.grace=e.warningKind==='haunt'?.8:4.2;e.path=[];e.target=null;log('복도 끝에 붉은 가면을 쓴 사람이 모습을 드러냈다.');}
  }
  if(e.active){
   e.grace=Math.max(0,(e.grace||0)-dt);
   const alive=g.players.filter(p=>p.lives>0&&!p.hidden);
-  if(alive.length){
-   const near=q=>Math.hypot(q.x-e.x,q.y-e.y),sees=q=>{const d=near(q);for(let t=8;t<d;t+=8){if(!m[Math.floor((e.y+(q.y-e.y)*t/d)/16)]?.[Math.floor((e.x+(q.x-e.x)*t/d)/16)])return false;}return d<190;};
-   const target=alive.slice().sort((a,b)=>near(a)-near(b))[0];e.target=target.id;const d=near(target);
-   const seen=e.grace<=0&&alive.find(sees),heard=e.grace<=0&&alive.find(q=>q.walking&&near(q)<((q.id==='host'?state.keys:g.inputs[q.id]||{}).Shift?240:64));
-   if(seen){e.state='chase';e.goal=[seen.x,seen.y];e.alert=4;}
-   else if(heard){if(e.state!=='chase')e.state='suspect';e.goal=[heard.x,heard.y];e.alert=4;}
-   else if(e.alert>0){e.alert-=dt;if(e.state==='chase')e.state='search';}
-   else if(!e.goal||Math.hypot(e.goal[0]-e.x,e.goal[1]-e.y)<14){const spots=activeObjects();const o=spots[Math.random()*spots.length|0];e.goal=o?[o.x,o.y]:[e.spawnX,e.spawnY];e.state=e.state==='patrol'?'patrol':e.state==='return'?'patrol':'return';if(e.state==='return')e.goal=[e.spawnX,e.spawnY];}
-   if(e.goal){
-    if(g.frame%18===0||!e.path||!e.path.length)e.path=findEnemyPath(m,e.x,e.y,e.goal[0],e.goal[1]);
-    const wp=e.path&&e.path[0];
-    if(wp){const wx=wp[0]-e.x,wy=wp[1]-e.y,wd=Math.hypot(wx,wy);if(wd<3)e.path.shift();else{const v={chase:1.3,suspect:.9,search:.9}[e.state]||.65;e.x+=wx/wd*v;e.y+=wy/wd*v;e.dir=Math.abs(wx)>Math.abs(wy)?(wx<0?'left':'right'):(wy<0?'up':'down');}}
-    else if(e.state==='chase'){const ux=(target.x-e.x)/(d||1),uy=(target.y-e.y)/(d||1);if(!blocked(m,e.x+ux,e.y))e.x+=ux;if(!blocked(m,e.x,e.y+uy))e.y+=uy;}
-    else e.goal=null;
+  if((e.life=(e.life??20)-dt)<=0){e.active=false;e.state='idle';e.path=[];e.target=null;}
+  else if(!alive.length){e.state='idle';e.path=[];}
+  else{
+   const near=q=>Math.hypot(q.x-e.x,q.y-e.y),target=alive.slice().sort((a,b)=>near(a)-near(b))[0],d=near(target);e.target=target.id;e.state='chase';
+   if(e.grace<=0){
+    if(g.frame%18===0||!e.path||!e.path.length)e.path=findEnemyPath(m,e.x,e.y,target.x,target.y);
+    const wp=e.path&&e.path[0],tx=wp?wp[0]:target.x,ty=wp?wp[1]:target.y,wx=tx-e.x,wy=ty-e.y,wd=Math.hypot(wx,wy);
+    if(wp&&wd<3)e.path.shift();else if(wd>0){const v=Math.min(wd,72*dt);e.x+=wx/wd*v;e.y+=wy/wd*v;e.dir=Math.abs(wx)>Math.abs(wy)?(wx<0?'left':'right'):(wy<0?'up':'down');}
+   }
     if(d<16&&!target.hidden){
      target.lives=Math.max(0,target.lives-1);target.x=6*16;target.y=13*16;target.hidden=false;
      e.x=e.spawnX;e.y=e.spawnY;e.path=[];e.goal=null;e.target=null;e.state='patrol';e.grace=4.5;e.alert=1.6;
      log(`${target.name}이(가) 빨간마스크에게 붙잡혔다. 생명 -1`);if(target.id==='host')triggerScare(true);state.connections.forEach(c=>send(c,{type:'scare',caught:target.id}));
     }
    }
-  }
  }
  if(g.players.every(p=>p.lives<=0)){g.players.forEach(p=>p.lives=3);g.map=g.checkpoint;g.enemy.active=false;g.enemy.warningTimer=0;g.enemy.state='idle';log('팀 전원이 쓰러져 체크포인트에서 다시 시작했다.');}
- if(g.frame%5===0){broadcastSnapshot();drawGame();}
+ if(g.frame%2===0)drawGame(g.frame%12!==0);
 }
 function broadcastSnapshot(){if(state.host&&state.game)state.connections.forEach(c=>send(c,{type:'snapshot',game:state.game}));}
-let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(state.game){if(state.host)gameTick(dt);else{if(now-state.lastSend>65){send(state.hostConn,{type:'input',keys:state.keys});state.lastSend=now;}}audioUpdate(dt);}else audioMusicMode('off');requestAnimationFrame(loop);}requestAnimationFrame(loop);
+function useStamina(p,wants,dt){if(p.stamina===undefined)p.stamina=100;const run=!!wants&&!p.tired&&p.stamina>0;p.stamina=Math.max(0,Math.min(100,p.stamina+(run?-28:18)*dt));if(p.stamina<=0)p.tired=true;if(p.stamina>=30)p.tired=false;return run;}
+let netClock=0,fullClock=0,netSig='';
+function hostSend(now){const g=state.game;if(!state.connections.size||now-netClock<66)return;netClock=now;
+ const e=g.enemy,sig=JSON.stringify([g.map,g.flags,g.inventory,g.easterEggs,g.records,g.finished,e.active,e.warningKind,g.players.map(p=>[p.id,p.lives])]);
+ if(sig!==netSig||now-fullClock>2000){netSig=sig;fullClock=now;broadcastSnapshot();return;}
+ const r=Math.round,z=g.cinematicActive||g.dialogueActive||!$('gameModal').classList.contains('hidden');
+ const msg={type:'pos',z,p:g.players.map(p=>[p.id,r(p.x),r(p.y),p.dir,p.walking?1:0,p.hidden?1:0,p.locker||0,r(p.stamina??100),p.tired?1:0]),e:[r(e.x),r(e.y),e.dir,r((e.warningTimer||0)*10)/10,r((e.warningElapsed||0)*10)/10]};
+ state.connections.forEach(c=>send(c,msg));}
+const aim={p:{},e:null,paused:false,map:'',still:0,sent:'',at:0};
+function applyPos(m){const g=state.game;if(!g||state.host)return;aim.paused=m.z;
+ for(const [id,x,y,dir,w,h,locker,st,tired] of m.p){const q=g.players.find(p=>p.id===id);if(!q)continue;aim.p[id]={x,y};Object.assign(q,{hidden:!!h,locker:locker||null,stamina:st,tired:!!tired});if(id!==state.myId){q.dir=dir;q.walking=!!w;}if(h){q.x=x;q.y=y;}}
+ const [x,y,dir,wt,we]=m.e;aim.e={x,y};Object.assign(g.enemy,{dir,warningTimer:wt,warningElapsed:we});}
+function guestFrame(now,dt){const g=state.game,keys=JSON.stringify(state.keys);
+ if(keys!==aim.sent||now-aim.at>250){aim.sent=keys;aim.at=now;send(state.hostConn,{type:'input',keys:state.keys});}
+ g.frame=(g.frame||0)+dt*60;const k=Math.min(1,dt*14);
+ for(const q of g.players){const t=aim.p[q.id];
+  if(q.id===state.myId){let vx=0,vy=0;const i=state.keys;
+   if(!q.hidden&&q.lives>0&&!aim.paused&&!g.cinematicActive&&!g.dialogueActive){if(i.ArrowLeft||i.a)vx--;if(i.ArrowRight||i.d)vx++;if(i.ArrowUp||i.w)vy--;if(i.ArrowDown||i.s)vy++;}
+   q.walking=!!(vx||vy);
+   if(q.walking){aim.still=now;q.dir=vx&&!vy?(vx>0?'right':'left'):(vy>0?'down':'up');const sp=(i.Shift&&!q.tired?150:99)*dt/(Math.hypot(vx,vy)||1),m=buildMap(g.map);if(!playerBlocked(m,g.map,q.x+vx*sp,q.y))q.x+=vx*sp;if(!playerBlocked(m,g.map,q.x,q.y+vy*sp))q.y+=vy*sp;}
+   if(t){const d=Math.hypot(t.x-q.x,t.y-q.y);if(d>80){q.x=t.x;q.y=t.y;}else if(!q.walking&&now-aim.still>600){q.x+=(t.x-q.x)*k*.4;q.y+=(t.y-q.y)*k*.4;}}
+  }else if(t){const far=Math.hypot(t.x-q.x,t.y-q.y)>80;q.x=far?t.x:q.x+(t.x-q.x)*k;q.y=far?t.y:q.y+(t.y-q.y)*k;}
+ }
+ const e=g.enemy,t=aim.e;if(t){const far=Math.hypot(t.x-e.x,t.y-e.y)>80;e.x=far?t.x:e.x+(t.x-e.x)*k;e.y=far?t.y:e.y+(t.y-e.y)*k;}
+}
+let drawn=0,hudAt=0;
+const touch=matchMedia('(pointer:coarse)').matches;let zoomed=true;
+const stam=document.createElement('div');stam.id='stamina';stam.innerHTML='<span>달리기</span><b><i></i></b>';document.querySelector('.canvas-wrap').appendChild(stam);
+if(touch){document.body.classList.add('touch');const bar=document.createElement('div');bar.id='touchBar';
+ const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);bar.appendChild(b);};
+ add('정보',()=>$('gameScreen').classList.toggle('info'));add('전체 보기',b=>{zoomed=!zoomed;b.textContent=zoomed?'전체 보기':'확대';});
+ if(document.documentElement.requestFullscreen)add('전체 화면',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}));
+ document.querySelector('.canvas-wrap').appendChild(bar);}
+function mobileFrame(){const g=state.game,me=g?.players.find(p=>p.id===myPlayerId());if(!me)return;
+ const i=stam.querySelector('i');i.style.width=(me.stamina??100)+'%';i.style.background=me.tired?'#d4475a':'#e6c35a';
+ if(!touch)return;const c=$('gameCanvas'),W=c.parentElement.clientWidth,H=c.parentElement.clientHeight,fit=Math.min(W,H*16/9),tall=H>W;
+ const w=!zoomed?fit:tall?Math.min(W*1.6,H*16/9):fit*1.3,h=w*9/16,clamp=(v,min)=>Math.max(min,Math.min(0,v));
+ c.style.width=w+'px';c.style.height=h+'px';
+ c.style.left=(w<=W?(W-w)/2:clamp(W/2-me.x/640*w,W-w))+'px';c.style.top=(h<=H?(H-h)*(tall?.3:.5):clamp(H/2-me.y/360*h,H-h))+'px';}
+let last=performance.now();function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(state.game){if(state.host){gameTick(dt);if(state.game)hostSend(now);}else{guestFrame(now,dt);if(now-drawn>30){drawn=now;const hud=now-hudAt>200;if(hud)hudAt=now;drawGame(!hud);}}audioUpdate(dt);mobileFrame();}else audioMusicMode('off');requestAnimationFrame(loop);}requestAnimationFrame(loop);
 function interact(){if(!state.game)return;if(state.game.cinematicActive){$('cinNext').click();return;}if(state.game.dialogueActive){closeDialogue();return;}if(state.host)handleInteract('host');else send(state.hostConn,{type:'interact'});}
 function setKey(k,on){state.keys[k]=on;}
 function keyName(e){const codes={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyE:'e',KeyQ:'q',ShiftLeft:'Shift',ShiftRight:'Shift'};return codes[e.code]||e.key;}
@@ -819,8 +902,11 @@ $('gameMenuBtn').onclick=gameMenu;function gameMenu(){$('modalTitle').textConten
 function finishGame(){const g=state.game;g.finished=true;const lives=g.players.map(p=>p.lives);if(state.host)state.connections.forEach(c=>send(c,{type:'end',records:g.records,lives,easterEggs:g.easterEggs||[]}));showEnding(g.records,lives,g.easterEggs||[]);}
 function showEnding(records,lives,easterEggs=[]){$('endingRecords').textContent=`주요 기록 ${records} / 5`;$('endingSecrets').textContent=`숨겨진 흔적 ${easterEggs.length} / 4`;$('endingLives').textContent=lives.map((v,i)=>`P${i+1} ${v}♥`).join(' · ');let t=$('endingStory');if(!t){t=document.createElement('p');t.id='endingStory';t.style.cssText='white-space:pre-line;line-height:1.8';$('endingSecrets').after(t);}t.textContent='사람들은 괴물이라고 불렀지만, 그곳에는 누군가의 기억이 남아 있었다.'+(easterEggs.length>=4?'\n\n추가 엔딩 · 별의 약속\n서아의 그림과 단체 사진 위로 목소리가 들린다. “선생님, 이제 집에 가요.”':'');show('endingScreen');}
 $('endingHome').onclick=()=>{state.peer?.destroy();resetNetwork();state.game=null;show('titleScreen');};
-document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();setKey(k,true);try{b.setPointerCapture(e.pointerId);}catch{}});const release=e=>{setKey(k,false);};['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release));});
-document.querySelectorAll('[data-action]').forEach(b=>{const a=b.dataset.action;b.addEventListener('pointerdown',e=>{e.preventDefault();if(a==='interact')interact();if(a==='run')setKey('Shift',true);if(a==='hide')toggleHide();});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>setKey('Shift',false)));});
+{const pad=document.querySelector('.dpad');let held=null;
+const steer=e=>{const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,dead=r.width*.1;setKey('ArrowLeft',dx<-dead&&Math.abs(dx)>Math.abs(dy)*.45);setKey('ArrowRight',dx>dead&&Math.abs(dx)>Math.abs(dy)*.45);setKey('ArrowUp',dy<-dead&&Math.abs(dy)>Math.abs(dx)*.45);setKey('ArrowDown',dy>dead&&Math.abs(dy)>Math.abs(dx)*.45);};
+pad.addEventListener('pointerdown',e=>{e.preventDefault();held=e.pointerId;try{pad.setPointerCapture(held);}catch{}steer(e);});pad.addEventListener('pointermove',e=>{if(e.pointerId===held)steer(e);});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>pad.addEventListener(n,()=>{held=null;['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].forEach(k=>setKey(k,false));}));}
+document.querySelectorAll('[data-action]').forEach(b=>{const a=b.dataset.action;b.addEventListener('pointerdown',e=>{e.preventDefault();if(a==='interact')interact();if(a==='run')setKey('Shift',true);if(a==='hide')toggleHide();});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{if(a==='run')setKey('Shift',false);}));});
 window.addEventListener('beforeunload',()=>{if(state.peer)state.peer.destroy();});document.addEventListener('contextmenu',e=>{if(!$('gameScreen').classList.contains('hidden'))e.preventDefault();});
 })();
 </script>
