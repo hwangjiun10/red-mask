@@ -28,6 +28,12 @@
 body.touch #gameScreen.info .side-hud{top:84px;max-height:calc(100% - 210px);overflow:auto;z-index:9}
 .dialogue-close{flex-shrink:0;align-self:flex-start;margin-left:auto;border:1px solid #92747a;border-radius:6px;background:#30242b;color:#f3e9e5;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}.dialogue-close:active{background:#67333c}
 .dialogue{left:var(--dialogue-map-left,0px);right:var(--dialogue-map-right,0px);bottom:var(--dialogue-map-bottom,0px);border-radius:8px 8px 0 0;margin:0;box-shadow:0 -5px 22px #0009}
+
+/* Keep investigation text above the mobile control zone. */
+#dialogueBox{z-index:12;pointer-events:auto}
+#dialogueClose{pointer-events:auto;touch-action:manipulation;min-width:64px;min-height:40px;position:relative;z-index:1}
+body.touch #dialogueBox{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 160px);left:3%;right:3%;max-height:42%;overflow-y:auto}
+@media (pointer:coarse){body:not(.touch) #dialogueBox{bottom:170px;left:3%;right:3%}}
 </style>
 <style>.portrait,.cinematic-portrait{overflow:hidden}.portrait canvas,.cinematic-portrait canvas{display:block}.map-legend{font-size:10px;color:#c9bdc4;line-height:1.5}@media(max-width:760px){.side-hud{display:flex;position:absolute;top:48px;right:6px;width:132px;z-index:3;padding:4px;background:#151218e8;border:1px solid #53444a;border-radius:6px;overflow:visible;pointer-events:none}.side-hud>*:not(.mini-map){display:none}.mini-map{padding:3px}.map-legend{font-size:8px}} 
 .guide-banner{position:absolute;z-index:3;left:12px;top:12px;width:min(440px,calc(100% - 170px));padding:10px 13px;border:1px solid #79606a;border-radius:8px;background:linear-gradient(135deg,#17131bea,#09090de8);box-shadow:0 6px 22px #0009;pointer-events:none;backdrop-filter:blur(3px)}
@@ -601,7 +607,8 @@ for(const p of state.game.players){x.fillStyle=p.id===myPlayerId()?'#fff0a5':'#7
 function setReading(active){if(state.host){return;}send(state.hostConn,{type:'reading',active:!!active});}
 function showDialogue(name,text,portrait='◈',targetId=interactionTargetId||myPlayerId()){if(targetId!==myPlayerId()){if(state.host)send(state.connections.get(targetId),{type:'dialogue',name,text,portrait});return;}$('dialogueName').textContent=name;$('dialogueText').textContent=text;portraitInto($('dialoguePortrait'),name);$('dialogueBox').classList.remove('hidden');alignDialogueToMap();state.localDialogueActive=true;state.keys={};setReading(true);}
 function closeDialogue(){$('dialogueBox').classList.add('hidden');state.localDialogueActive=false;state.keys={};setReading(false);}
-$('dialogueClose').onclick=()=>closeDialogue();
+$('dialogueClose').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();closeDialogue();});
+$('dialogueClose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeDialogue();});
 function alignDialogueToMap(){
  const canvas=$('gameCanvas'),wrap=canvas.parentElement,box=$('dialogueBox');
  const c=canvas.getBoundingClientRect(),w=wrap.getBoundingClientRect();
